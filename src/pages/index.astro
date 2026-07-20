@@ -4,12 +4,12 @@ import Section from '../components/Section.astro';
 import ModuleCard from '../components/ModuleCard.astro';
 import CTA from '../components/CTA.astro';
 import { modules } from '../data/modules';
-import { pricingTiers, pricingInfo, paymentOptions } from '../data/pricing';
+import { price, paymentOptions } from '../data/pricing';
 ---
 
 <BaseLayout
   title="Apprendre la musique autrement à Toulouse | CDMC"
-  description="Cours de musique chill, bienveillants et décomplexés à Toulouse. Théorie, piano, MAO, rythmique. Pour débutant·es et intermédiaires qui veulent comprendre la musique sans pression."
+  description="Cours de théorie musicale chill, bienveillants et décomplexés à Toulouse, en 4 paliers progressifs (Débutant 1 et 2, Intermédiaire 1 et 2). Pour débutant·es et intermédiaires qui veulent comprendre la musique sans pression."
 >
   <!-- Hero Section -->
   <Section id="hero" className="bg-gradient-to-b from-warm-100 dark:from-warm-800 to-warm-50 dark:to-warm-900">
@@ -56,11 +56,12 @@ import { pricingTiers, pricingInfo, paymentOptions } from '../data/pricing';
   <!-- Modules -->
   <Section id="modules" title="Les modules" className="bg-warm-50 dark:bg-warm-900">
     <p class="text-lg text-warm-700 dark:text-warm-200 mb-8 max-w-3xl mx-auto text-center">
-      Six modules pour explorer la musique sous différents angles. 
-      Choisis celui ou ceux qui te correspondent, ou combine-les pour une approche complète.
+      Un parcours de théorie musicale en 4 paliers progressifs, du tout premier pas
+      à l'exploration approfondie. Choisis le module qui correspond à ton niveau actuel.
     </p>
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
       {modules
+        .filter((module) => !module.hidden)
         .sort((a, b) => (a.comingSoon ? 1 : 0) - (b.comingSoon ? 1 : 0))
         .map((module) => (
           <ModuleCard module={module} />
@@ -99,27 +100,15 @@ import { pricingTiers, pricingInfo, paymentOptions } from '../data/pricing';
           Organisation mensuelle
         </h3>
         <p class="text-warm-700 dark:text-warm-200 mb-4">
-          Les séances ont lieu dans <strong>les deux dernières semaines de chaque mois</strong> :
+          Les séances ont lieu dans <a href="/modules#organisation-mensuelle" class="text-warm-800 dark:text-warm-100 hover:text-terracotta-600 dark:hover:text-terracotta-400 underline"><strong>la même semaine de chaque mois</strong></a>, un jour dédié par niveau :
         </p>
         <div class="bg-warm-100 dark:bg-warm-800 rounded-lg p-6 space-y-4 mb-6">
           <div>
-            <h4 class="font-semibold text-warm-800 dark:text-warm-100 mb-2">
-              <a href="/modules#organisation-mensuelle" class="text-warm-800 dark:text-warm-100 hover:text-terracotta-600 dark:hover:text-terracotta-400 underline">Semaine Théorie</a> :
-            </h4>
             <ul class="space-y-1 text-warm-700 dark:text-warm-200 ml-4">
-              <li>• Mardi : Théorie Débutant</li>
-              <li>• Mercredi : Théorie Intermédiaire</li>
-              <li>• Jeudi : Théorie Avancée</li>
-            </ul>
-          </div>
-          <div>
-            <h4 class="font-semibold text-warm-800 dark:text-warm-100 mb-2">
-              <a href="/modules#organisation-mensuelle" class="text-warm-800 dark:text-warm-100 hover:text-terracotta-600 dark:hover:text-terracotta-400 underline">Semaine Pratique</a> :
-            </h4>
-            <ul class="space-y-1 text-warm-700 dark:text-warm-200 ml-4">
-              <li>• Mardi : Piano</li>
-              <li>• Mercredi : MAO</li>
-              <li>• Jeudi : Rythmique</li>
+              <li>• Lundi : Théorie Débutant 1</li>
+              <li>• Mardi : Théorie Débutant 2</li>
+              <li>• Mercredi : Théorie Intermédiaire 1</li>
+              <li>• Jeudi : Théorie Intermédiaire 2</li>
             </ul>
           </div>
         </div>
@@ -134,8 +123,8 @@ import { pricingTiers, pricingInfo, paymentOptions } from '../data/pricing';
           Lieu
         </h3>
         <p class="text-warm-700 dark:text-warm-200">
-          Les cours se déroulent dans un <strong>grand salon aménagé</strong>, 
-          à Toulouse. La capacité varie selon les modules (de 2 à 9 participant·es) 
+          Les cours se déroulent dans un <strong>grand salon aménagé</strong>,
+          à Toulouse. La capacité varie selon les modules (de 4 à 9 participant·es)
           pour garantir une ambiance intime et un suivi personnalisé.
         </p>
       </div>
@@ -210,7 +199,7 @@ import { pricingTiers, pricingInfo, paymentOptions } from '../data/pricing';
                 CDMC 2025
               </span>
               <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-warm-200 dark:bg-warm-700 text-warm-700 dark:text-warm-200 border border-warm-300 dark:border-warm-600 shadow-sm">
-                Théorie Débutant
+                Théorie Débutant 2
               </span>
             </div>
           </div>
@@ -233,7 +222,7 @@ import { pricingTiers, pricingInfo, paymentOptions } from '../data/pricing';
                 CDMC 2025
               </span>
               <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-warm-200 dark:bg-warm-700 text-warm-700 dark:text-warm-200 border border-warm-300 dark:border-warm-600 shadow-sm">
-                Théorie Débutant
+                Théorie Débutant 2
               </span>
             </div>
           </div>
@@ -256,7 +245,7 @@ import { pricingTiers, pricingInfo, paymentOptions } from '../data/pricing';
                 CDMC 2025
               </span>
               <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-warm-200 dark:bg-warm-700 text-warm-700 dark:text-warm-200 border border-warm-300 dark:border-warm-600 shadow-sm">
-                Théorie Débutant
+                Théorie Débutant 2
               </span>
             </div>
           </div>
@@ -269,45 +258,18 @@ import { pricingTiers, pricingInfo, paymentOptions } from '../data/pricing';
   <Section id="tarifs" title="Tarifs & engagement" className="bg-warm-50 dark:bg-warm-900">
     <div class="max-w-3xl mx-auto">
       <p class="text-lg text-warm-700 dark:text-warm-200 mb-6">
-        Les tarifs sont dégressifs selon le nombre de modules choisis. 
-        Un groupe est constitué dès le début du cycle, et une fois lancé·e, c'est bien de rester sur la suite. 
+        Le tarif est le même quel que soit le module de théorie choisi.
+        Un groupe est constitué dès le début du cycle, et une fois lancé·e, c'est bien de rester sur la suite.
         <strong>Tu peux aussi rejoindre en cours de route sans souci</strong> – on s'adapte à ta situation.
       </p>
-      
-      <div class="overflow-x-auto mb-8">
-        <table class="w-full border-collapse bg-white dark:bg-warm-800 rounded-lg shadow-md">
-          <thead>
-            <tr class="bg-warm-200 dark:bg-warm-700">
-              <th class="border border-warm-300 dark:border-warm-600 px-4 py-3 text-left font-semibold text-warm-800 dark:text-warm-100">
-                Nombre de modules
-              </th>
-              <th class="border border-warm-300 dark:border-warm-600 px-4 py-3 text-left font-semibold text-warm-800 dark:text-warm-100 bg-terracotta-50 dark:bg-terracotta-900">
-                Prix mensuel
-              </th>
-              <th class="border border-warm-300 dark:border-warm-600 px-4 py-3 text-left font-semibold text-warm-800 dark:text-warm-100 text-sm">
-                Cycle complet (5 mois)
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {pricingTiers.map((tier) => {
-              const monthlyPrice = Math.round(tier.cyclePrice / 5);
-              return (
-                <tr class="hover:bg-warm-50 dark:hover:bg-warm-700">
-                  <td class="border border-warm-300 dark:border-warm-600 px-4 py-3 text-warm-700 dark:text-warm-200">
-                    {tier.modules} module{tier.modules > 1 ? 's' : ''}
-                  </td>
-                  <td class="border border-warm-300 dark:border-warm-600 px-4 py-3 text-terracotta-700 dark:text-terracotta-300 font-bold text-2xl bg-terracotta-50 dark:bg-terracotta-900">
-                    {monthlyPrice} €<span class="text-sm font-normal text-warm-600 dark:text-warm-400">/mois</span>
-                  </td>
-                  <td class="border border-warm-300 dark:border-warm-600 px-4 py-3 text-warm-600 dark:text-warm-300 text-sm">
-                    {tier.cyclePrice} €
-                  </td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
+
+      <div class="bg-white dark:bg-warm-800 rounded-lg shadow-md p-6 border border-warm-200 dark:border-warm-700 mb-8 text-center">
+        <p class="text-terracotta-700 dark:text-terracotta-300 font-bold text-4xl mb-2">
+          {price.monthlyPrice} €<span class="text-lg font-normal text-warm-600 dark:text-warm-400">/mois</span>
+        </p>
+        <p class="text-warm-600 dark:text-warm-300 text-sm">
+          soit {price.cyclePrice} € pour le cycle complet (5 mois)
+        </p>
       </div>
 
       <div class="mb-6">
@@ -319,10 +281,8 @@ import { pricingTiers, pricingInfo, paymentOptions } from '../data/pricing';
         </p>
         <div class="space-y-4">
           {paymentOptions.map((option) => {
-            const exampleAmounts1 = option.getAmount(pricingTiers[0].cyclePrice); // Exemple avec 1 module
-            const amountsDisplay1 = exampleAmounts1.map(amt => `${amt} €`).join(' + ');
-            const exampleAmounts2 = option.getAmount(pricingTiers[1].cyclePrice); // Exemple avec 2 modules
-            const amountsDisplay2 = exampleAmounts2.map(amt => `${amt} €`).join(' + ');
+            const exampleAmounts = option.getAmount(price.cyclePrice);
+            const amountsDisplay = exampleAmounts.map(amt => `${amt} €`).join(' + ');
             return (
               <div class="bg-white dark:bg-warm-800 rounded-lg p-6 border border-warm-200 dark:border-warm-700 shadow-sm">
                 <h4 class="font-semibold text-warm-800 dark:text-warm-100 mb-2">
@@ -333,10 +293,7 @@ import { pricingTiers, pricingInfo, paymentOptions } from '../data/pricing';
                 </p>
                 <div class="text-warm-600 dark:text-warm-300 text-sm italic space-y-1">
                   <p>
-                    Exemple pour 1 module ({pricingTiers[0].cyclePrice} €) : <strong>{amountsDisplay1}</strong>
-                  </p>
-                  <p>
-                    Exemple pour 2 modules ({pricingTiers[1].cyclePrice} €) : <strong>{amountsDisplay2}</strong>
+                    Exemple ({price.cyclePrice} €) : <strong>{amountsDisplay}</strong>
                   </p>
                 </div>
               </div>
@@ -389,9 +346,9 @@ import { pricingTiers, pricingInfo, paymentOptions } from '../data/pricing';
           Faut-il avoir des prérequis pour s'inscrire ?
         </summary>
         <p class="text-warm-700 dark:text-warm-200 mt-2">
-          Non ! Les modules sont conçus pour accueillir des débutant·es absolu·es 
-          (Théorie Débutant, Piano, Rythmique) ou des personnes qui ont déjà quelques bases 
-          (Théorie Intermédiaire, MAO). Chaque module précise son niveau requis.
+          Non ! Théorie Débutant 1 est accessible à 100 % sans aucun prérequis.
+          Théorie Débutant 2, Intermédiaire 1 et Intermédiaire 2 demandent d'avoir suivi
+          (ou maîtrisé l'équivalent de) le niveau précédent. Chaque module précise son niveau requis.
         </p>
       </details>
       <details class="bg-warm-100 dark:bg-warm-800 rounded-lg p-6">
@@ -419,10 +376,8 @@ import { pricingTiers, pricingInfo, paymentOptions } from '../data/pricing';
           Faut-il apporter son propre instrument ?
         </summary>
         <p class="text-warm-700 dark:text-warm-200 mt-2">
-          Non, pas besoin d'apporter de matériel ! L'espace est équipé d'un piano et d'un synthé, 
-          donc même pour le module Piano, tu n'as rien à apporter. Le cours se fait en faisant tourner 
-          les personnes qui pratiquent sur les instruments disponibles. Pour les autres modules, 
-          tout le matériel nécessaire est également fourni sur place.
+          Non, pas besoin d'apporter de matériel ! Le matériel pédagogique nécessaire
+          (instruments, outils d'écoute) est fourni sur place.
         </p>
       </details>
       <details class="bg-warm-100 dark:bg-warm-800 rounded-lg p-6">
@@ -430,9 +385,9 @@ import { pricingTiers, pricingInfo, paymentOptions } from '../data/pricing';
           Combien de personnes y a-t-il par groupe ?
         </summary>
         <p class="text-warm-700 dark:text-warm-200 mt-2">
-          La capacité varie selon les modules : de 2 à 4 pour Piano et MAO, 
-          4 à 6 pour Théorie Intermédiaire, et 4 à 9 pour les autres modules. 
-          Cette taille de groupe permet de garder une ambiance intime, de poser toutes tes questions, 
+          Entre 4 et 9 participant·es selon le module : 4 à 6 pour Intermédiaire 1 et Intermédiaire 2,
+          4 à 9 pour Débutant 1 et Débutant 2.
+          Cette taille de groupe permet de garder une ambiance intime, de poser toutes tes questions,
           et de bénéficier d'un suivi personnalisé tout en profitant de la dynamique collective.
         </p>
       </details>
@@ -450,13 +405,13 @@ import { pricingTiers, pricingInfo, paymentOptions } from '../data/pricing';
       </details>
       <details class="bg-warm-100 dark:bg-warm-800 rounded-lg p-6">
         <summary class="font-semibold text-warm-800 dark:text-warm-100 cursor-pointer mb-2">
-          Puis-je combiner plusieurs modules ?
+          Puis-je suivre plusieurs modules en même temps ?
         </summary>
         <p class="text-warm-700 dark:text-warm-200 mt-2">
-          Absolument ! Tu peux suivre plusieurs modules en même temps. 
-          Les tarifs sont dégressifs : plus tu choisis de modules, moins c'est cher par module. 
-          C'est même recommandé si tu veux avoir une approche complète de la musique. 
-          Par exemple, combiner Théorie Débutant + Piano + Rythmique permet de progresser de manière équilibrée.
+          Les modules de théorie forment un parcours progressif en 4 étapes
+          (Débutant 1 → Débutant 2 → Intermédiaire 1 → Intermédiaire 2) : tu choisis celui qui
+          correspond à ton niveau actuel, plutôt que d'en suivre plusieurs en parallèle.
+          Si tu hésites entre deux niveaux, contacte-moi pour qu'on définisse ensemble le bon module pour toi.
         </p>
       </details>
       <details class="bg-warm-100 dark:bg-warm-800 rounded-lg p-6">

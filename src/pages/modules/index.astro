@@ -41,10 +41,11 @@ function isDatePast(dateStr: string): boolean {
 }
 
 // Préparer les données pour le tableau récapitulatif des dates
-const niveauLabels: Record<1 | 2 | 3, string> = {
-  1: 'Débutant',
-  2: 'Intermédiaire',
-  3: 'Avancé',
+const niveauLabels: Record<1 | 2 | 3 | 4, string> = {
+  1: 'Débutant 1',
+  2: 'Débutant 2',
+  3: 'Intermédiaire 1',
+  4: 'Intermédiaire 2',
 };
 
 const allDates: Array<{
@@ -58,7 +59,7 @@ const allDates: Array<{
   isPast: boolean;
 }> = [];
 
-modules.forEach((module) => {
+modules.filter((module) => !module.hidden).forEach((module) => {
   const niveauLabel = niveauLabels[module.niveau];
   // Afficher le niveau seulement pour les modules de théorie (qui ont plusieurs niveaux)
   // Pour les modules pratiques, on affiche juste le titre
@@ -109,15 +110,16 @@ allDates.sort((a, b) => {
 
 <BaseLayout
   title="Les modules | CDMC"
-  description="Découvre tous les modules CDMC : Théorie Débutant, Théorie Intermédiaire, Théorie Avancée, MAO, Piano, Rythmique. Cours de musique à Toulouse pour débutant·es et intermédiaires."
+  description="Découvre les modules de théorie musicale CDMC : Débutant 1, Débutant 2, Intermédiaire 1, Intermédiaire 2. Cours de musique à Toulouse pour débutant·es et intermédiaires."
 >
   <Section id="modules-list" title="Les modules CDMC">
     <p class="text-lg text-warm-700 dark:text-warm-200 mb-8 max-w-3xl mx-auto text-center">
-      Six modules pour explorer la musique sous différents angles. 
-      Choisis celui ou ceux qui te correspondent, ou combine-les pour une approche complète.
+      Quatre modules de théorie musicale, un parcours progressif du tout premier pas
+      à l'exploration approfondie. Choisis celui qui correspond à ton niveau actuel.
     </p>
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
       {modules
+        .filter((module) => !module.hidden)
         .sort((a, b) => (a.comingSoon ? 1 : 0) - (b.comingSoon ? 1 : 0))
         .map((module) => (
           <ModuleCard module={module} />
@@ -169,58 +171,23 @@ allDates.sort((a, b) => {
     <div class="max-w-3xl mx-auto space-y-6">
       <div>
         <p class="text-lg text-warm-700 dark:text-warm-200 mb-6">
-          Les séances ont lieu dans <strong>les deux dernières semaines de chaque mois</strong>, 
-          organisées en deux types de semaines distinctes :
+          Les séances ont lieu dans <strong>la même semaine de chaque mois</strong>,
+          un jour dédié par niveau :
         </p>
 
         <div class="bg-white dark:bg-warm-800 rounded-lg shadow-md p-6 border border-warm-200 dark:border-warm-700 space-y-6 mb-6">
           <div>
-            <h3 class="text-xl font-semibold text-warm-800 dark:text-warm-100 mb-3">
-              Semaine Théorie (avant-dernière semaine du mois)
-            </h3>
-            <p class="text-warm-700 dark:text-warm-200 mb-3">
-              Cette semaine est dédiée aux modules théoriques. Trois modules sont proposés :
-            </p>
             <ul class="space-y-2 text-warm-700 dark:text-warm-200 ml-4">
-              <li>• <strong>Mardi</strong> : Théorie Débutant</li>
-              <li>• <strong>Mercredi</strong> : Théorie Intermédiaire</li>
-              <li>• <strong>Jeudi</strong> : Théorie Avancée</li>
+              <li>• <strong>Lundi</strong> : Théorie Débutant 1</li>
+              <li>• <strong>Mardi</strong> : Théorie Débutant 2</li>
+              <li>• <strong>Mercredi</strong> : Théorie Intermédiaire 1</li>
+              <li>• <strong>Jeudi</strong> : Théorie Intermédiaire 2</li>
             </ul>
             <p class="text-warm-600 dark:text-warm-300 text-sm mt-3 italic">
-              Ces modules permettent de comprendre les fondements de la musique, les accords, 
-              les fonctions harmoniques, et d'approfondir ta compréhension théorique.
+              Chaque niveau a sa propre séance mensuelle, pour permettre un enseignement
+              adapté et progressif à chaque étape du parcours.
             </p>
           </div>
-
-          <div class="border-t border-warm-200 dark:border-warm-700 pt-6">
-            <h3 class="text-xl font-semibold text-warm-800 dark:text-warm-100 mb-3">
-              Semaine Pratique (dernière semaine du mois)
-            </h3>
-            <p class="text-warm-700 dark:text-warm-200 mb-3">
-              Cette semaine est dédiée aux modules pratiques. Trois modules sont proposés :
-            </p>
-            <ul class="space-y-2 text-warm-700 dark:text-warm-200 ml-4">
-              <li>• <strong>Mardi</strong> : Piano</li>
-              <li>• <strong>Mercredi</strong> : MAO (Musique Assistée par Ordinateur)</li>
-              <li>• <strong>Jeudi</strong> : Rythmique</li>
-            </ul>
-            <p class="text-warm-600 dark:text-warm-300 text-sm mt-3 italic">
-              Ces modules permettent de mettre en pratique ce que tu apprends, de jouer, 
-              de créer et de développer tes compétences techniques.
-            </p>
-          </div>
-        </div>
-
-        <div class="bg-warm-100 dark:bg-warm-800 rounded-lg p-6 border-l-4 border-terracotta-500 dark:border-terracotta-400">
-          <p class="text-warm-800 dark:text-warm-100 font-medium mb-2">
-            💡 Pourquoi cette organisation ?
-          </p>
-          <p class="text-warm-700 dark:text-warm-200 text-sm">
-            Cette découpe permet de séparer clairement la théorie et la pratique, 
-            tout en offrant une flexibilité pour combiner plusieurs modules selon tes envies et tes besoins. 
-            Tu peux suivre uniquement des modules théoriques, uniquement des modules pratiques, 
-            ou combiner les deux pour une approche complète.
-          </p>
         </div>
       </div>
     </div>
@@ -330,7 +297,7 @@ allDates.sort((a, b) => {
       <div class="bg-white dark:bg-warm-800 rounded-lg shadow-md p-6 border border-warm-200 dark:border-warm-700">
         <p class="text-warm-700 dark:text-warm-200 mb-4">
           Les cours se déroulent dans un <strong>grand salon aménagé</strong>, à Toulouse. 
-          La capacité varie selon les modules (de 2 à 9 participant·es) pour garantir une ambiance intime 
+          La capacité varie selon les modules (de 4 à 9 participant·es) pour garantir une ambiance intime
           et un suivi personnalisé.
         </p>
         <p class="text-warm-700 dark:text-warm-200">

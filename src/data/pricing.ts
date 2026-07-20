@@ -1,30 +1,7 @@
-export interface PricingTier {
-  modules: number;
-  cyclePrice: number;
-}
-
-export const pricingTiers: PricingTier[] = [
-  {
-    modules: 1,
-    cyclePrice: 125, // 25€/mois × 5 mois
-  },
-  {
-    modules: 2,
-    cyclePrice: 225, // 45€/mois × 5 mois
-  },
-  {
-    modules: 3,
-    cyclePrice: 300, // 60€/mois × 5 mois
-  },
-  {
-    modules: 4,
-    cyclePrice: 350, // 70€/mois × 5 mois
-  },
-  {
-    modules: 5,
-    cyclePrice: 375, // 75€/mois × 5 mois
-  },
-];
+export const price = {
+  cyclePrice: 125, // 25€/mois × 5 mois
+  monthlyPrice: 25,
+};
 
 export interface PaymentOption {
   id: string;

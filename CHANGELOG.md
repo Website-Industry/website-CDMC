@@ -5,6 +5,21 @@ Tous les changements notables de ce projet seront documentés dans ce fichier.
 Le format est basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.0.0/),
 et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.6.0] - 2026-07-20
+
+### Added
+- Nouveau module "Théorie Débutant 1", premier palier du parcours de théorie musicale, sans aucun prérequis (contenu de premier jet à affiner)
+- Parcours de théorie musicale en 4 paliers progressifs : Débutant 1, Débutant 2, Intermédiaire 1, Intermédiaire 2
+- Champ `hidden` sur les modules pour les masquer du site sans perdre leurs données (réactivation possible plus tard)
+
+### Changed
+- Recentrage de l'offre sur la théorie musicale : Piano, MAO et Rythmique sont masqués (données conservées, pages non générées, non sélectionnables dans le formulaire de contact)
+- Renommage des modules existants pour coller au parcours en 4 paliers : "Théorie Débutant" → "Théorie Débutant 2", "Théorie Intermédiaire" → "Théorie Intermédiaire 1", "Théorie Avancée" → "Théorie Intermédiaire 2" (URLs mises à jour en conséquence)
+- Réactivation du module "Théorie Intermédiaire 2" (ex-"Théorie Avancée"), qui était en pause
+- Passage d'un tarif dégressif par nombre de modules à un tarif unique et plat (les modules de théorie sont des paliers concurrents, pas cumulables)
+- Simplification de l'organisation mensuelle : abandon de l'alternance "Semaine Théorie"/"Semaine Pratique", les 4 modules de théorie tiennent sur 4 jours consécutifs (Lundi à Jeudi) de la même semaine
+- Mise à jour de la FAQ, des témoignages et des pages À propos / Modules en conséquence
+
 ## [0.5.0] - 2026-01-29
 
 ### Added

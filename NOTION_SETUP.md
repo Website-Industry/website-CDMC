@@ -32,7 +32,7 @@ Ce guide explique comment configurer Notion pour recevoir les données des formu
 | **Email** | `Email` | - |
 | **Type** | `Select` | Options : `Contact`, `Inscription` |
 | **Message** | `Text` | - |
-| **Modules** | `Multi-select` | Options : `theorie-debutant`, `theorie-intermediaire`, `theorie-avancee`, `mao`, `piano`, `rythmique` |
+| **Modules** | `Multi-select` | Options : `theorie-debutant-1`, `theorie-debutant-2`, `theorie-intermediaire-1`, `theorie-intermediaire-2` (`mao`, `piano`, `rythmique` restent utilisables si ces modules sont réactivés) |
 | **Commentaire** | `Text` | - |
 | **Date** | `Date` | - |
 
@@ -45,12 +45,11 @@ Ce guide explique comment configurer Notion pour recevoir les données des formu
   - `Inscription`
 - **Message** : Type `Text` (utilisé pour le formulaire de contact)
 - **Modules** : Type `Multi-select` avec les options :
-  - `theorie-debutant`
-  - `theorie-intermediaire`
-  - `theorie-avancee`
-  - `mao`
-  - `piano`
-  - `rythmique`
+  - `theorie-debutant-1`
+  - `theorie-debutant-2`
+  - `theorie-intermediaire-1`
+  - `theorie-intermediaire-2`
+  - `mao`, `piano`, `rythmique` (masqués sur le site mais conservés dans la base Notion)
 - **Commentaire** : Type `Text` (optionnel, pour les inscriptions)
 - **Date** : Type `Date`
 

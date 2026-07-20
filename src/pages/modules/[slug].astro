@@ -4,12 +4,14 @@ import Section from '../../components/Section.astro';
 import CTA from '../../components/CTA.astro';
 import LevelTag from '../../components/LevelTag.astro';
 import { getModuleBySlug, modules, formatCapacity } from '../../data/modules';
-import { pricingTiers, pricingInfo, paymentOptions } from '../../data/pricing';
+import { price, pricingInfo, paymentOptions } from '../../data/pricing';
 
 export async function getStaticPaths() {
-  return modules.map((module) => ({
-    params: { slug: module.slug },
-  }));
+  return modules
+    .filter((module) => !module.hidden)
+    .map((module) => ({
+      params: { slug: module.slug },
+    }));
 }
 
 const { slug } = Astro.params;
@@ -53,8 +55,8 @@ function isDatePast(dateStr: string): boolean {
   return date < now;
 }
 
-// Contenu des séances pour Théorie Débutant
-const sessionContent = module.slug === 'theorie-debutant' ? [
+// Contenu des séances pour Théorie Débutant 2
+const sessionContent = module.slug === 'theorie-debutant-2' ? [
   {
     number: 1,
     title: 'Bases gammes & accords + mineure naturelle',
@@ -248,17 +250,18 @@ const sessionContent = module.slug === 'theorie-debutant' ? [
             </h3>
           </div>
           <p class="text-warm-700 dark:text-warm-200 mb-3">
-            Ce module est accessible si tu as déjà quelques notions de base en musique. 
-            Pas besoin d'être un·e expert·e, mais avoir déjà exploré un peu la musique (notes, accords de base, 
-            pratique d'un instrument) te permettra de mieux profiter du contenu.
+            Ce module est accessible même si tu débutes tout à fait. Mais si tu n'as encore aucun repère
+            (grave/aigu, pulsation, vocabulaire de base), tu profiteras encore mieux du contenu en posant
+            d'abord ces bases.
           </p>
           <p class="text-warm-700 dark:text-warm-200 text-sm italic mb-3">
-            Si tu n'es pas sûr·e d'avoir le niveau requis, je te recommande de commencer par le module 
-            <a href="/modules/theorie-debutant" class="text-terracotta-600 dark:text-terracotta-400 underline hover:text-terracotta-700 dark:hover:text-terracotta-300 font-medium">Théorie Débutant</a> pour poser de bonnes bases avant de venir ici.
+            Ce n'est pas un prérequis strict, plutôt une recommandation : si tu pars vraiment de zéro,
+            je te conseille de commencer par
+            <a href="/modules/theorie-debutant-1" class="text-terracotta-600 dark:text-terracotta-400 underline hover:text-terracotta-700 dark:hover:text-terracotta-300 font-medium">Théorie Débutant 1</a>.
           </p>
           <p class="text-warm-700 dark:text-warm-200 text-sm">
-            Si tu as besoin de plus d'informations pour te situer, 
-            <a href="/contact#contact-form" class="text-terracotta-600 dark:text-terracotta-400 underline hover:text-terracotta-700 dark:hover:text-terracotta-300 font-medium">n'hésite pas à me contacter</a>. 
+            Si tu as des questions ou besoin de plus d'informations pour te situer,
+            <a href="/contact#contact-form" class="text-terracotta-600 dark:text-terracotta-400 underline hover:text-terracotta-700 dark:hover:text-terracotta-300 font-medium">n'hésite pas à me contacter</a>.
             J'ai des outils à disposition pour t'aider à te situer et on peut le faire ensemble.
           </p>
         </div>
@@ -268,12 +271,36 @@ const sessionContent = module.slug === 'theorie-debutant' ? [
           <div class="flex items-start gap-3 mb-3">
             <LevelTag level={3} />
             <h3 class="text-xl font-semibold text-warm-800 dark:text-warm-100">
+              Quelques bases recommandées
+            </h3>
+          </div>
+          <p class="text-warm-700 dark:text-warm-200 mb-3">
+            Ce module est accessible si tu as déjà quelques notions de base en musique.
+            Pas besoin d'être un·e expert·e, mais avoir déjà exploré un peu la musique (notes, accords de base,
+            pratique d'un instrument) te permettra de mieux profiter du contenu.
+          </p>
+          <p class="text-warm-700 dark:text-warm-200 text-sm italic mb-3">
+            Si tu n'es pas sûr·e d'avoir le niveau requis, je te recommande de commencer par le module
+            <a href="/modules/theorie-debutant-2" class="text-terracotta-600 dark:text-terracotta-400 underline hover:text-terracotta-700 dark:hover:text-terracotta-300 font-medium">Théorie Débutant 2</a> pour poser de bonnes bases avant de venir ici.
+          </p>
+          <p class="text-warm-700 dark:text-warm-200 text-sm">
+            Si tu as besoin de plus d'informations pour te situer,
+            <a href="/contact#contact-form" class="text-terracotta-600 dark:text-terracotta-400 underline hover:text-terracotta-700 dark:hover:text-terracotta-300 font-medium">n'hésite pas à me contacter</a>.
+            J'ai des outils à disposition pour t'aider à te situer et on peut le faire ensemble.
+          </p>
+        </div>
+      )}
+      {module.niveau === 4 && (
+        <div class="bg-warm-50 dark:bg-warm-800 border-l-4 border-terracotta-600 dark:border-terracotta-500 rounded-lg p-6">
+          <div class="flex items-start gap-3 mb-3">
+            <LevelTag level={4} />
+            <h3 class="text-xl font-semibold text-warm-800 dark:text-warm-100">
               Prérequis nécessaires
             </h3>
           </div>
           <p class="text-warm-700 dark:text-warm-200 mb-3">
-            Ce module nécessite d'avoir <strong>maîtrisé les concepts du module Intermédiaire</strong> ou d'avoir 
-            des connaissances équivalentes. Ce n'est pas un module pour tout le monde, mais si tu as les bases 
+            Ce module nécessite d'avoir <strong>maîtrisé les concepts du module Intermédiaire 1</strong> ou d'avoir
+            des connaissances équivalentes. Ce n'est pas un module pour tout le monde, mais si tu as les bases
             nécessaires, tu y trouveras une exploration approfondie et passionnante de sujets spécifiques.
           </p>
           <p class="text-warm-700 dark:text-warm-200 mb-3">
@@ -287,13 +314,13 @@ const sessionContent = module.slug === 'theorie-debutant' ? [
             <li>Pratique régulière et approfondie de la théorie musicale</li>
           </ul>
           <p class="text-warm-700 dark:text-warm-200 text-sm italic mb-3">
-            Si tu n'es pas sûr·e d'avoir le niveau requis, je te recommande fortement de suivre le module 
-            <a href="/modules/theorie-intermediaire" class="text-terracotta-600 dark:text-terracotta-400 underline hover:text-terracotta-700 dark:hover:text-terracotta-300 font-medium">Théorie Intermédiaire</a> avant de venir ici. 
-            Ce module avancé suppose que ces concepts sont déjà acquis et maîtrisés.
+            Si tu n'es pas sûr·e d'avoir le niveau requis, je te recommande fortement de suivre le module
+            <a href="/modules/theorie-intermediaire-1" class="text-terracotta-600 dark:text-terracotta-400 underline hover:text-terracotta-700 dark:hover:text-terracotta-300 font-medium">Théorie Intermédiaire 1</a> avant de venir ici.
+            Ce module suppose que ces concepts sont déjà acquis et maîtrisés.
           </p>
           <p class="text-warm-700 dark:text-warm-200 text-sm">
-            Si tu as besoin de plus d'informations pour te situer, 
-            <a href="/contact#contact-form" class="text-terracotta-600 dark:text-terracotta-400 underline hover:text-terracotta-700 dark:hover:text-terracotta-300 font-medium">n'hésite pas à me contacter</a>. 
+            Si tu as besoin de plus d'informations pour te situer,
+            <a href="/contact#contact-form" class="text-terracotta-600 dark:text-terracotta-400 underline hover:text-terracotta-700 dark:hover:text-terracotta-300 font-medium">n'hésite pas à me contacter</a>.
             J'ai des outils à disposition pour t'aider à te situer et on peut le faire ensemble.
           </p>
         </div>
@@ -324,8 +351,8 @@ const sessionContent = module.slug === 'theorie-debutant' ? [
     </div>
   </Section>
 
-  <!-- Contenu détaillé des séances (Théorie Débutant uniquement) -->
-  {module.slug === 'theorie-debutant' && sessionContent && (
+  <!-- Contenu détaillé des séances (Théorie Débutant 2 uniquement) -->
+  {module.slug === 'theorie-debutant-2' && sessionContent && (
     <Section id="detailed-content" title="Contenu détaillé des séances" className="bg-warm-50 dark:bg-warm-900">
       <div class="max-w-4xl mx-auto space-y-8">
         {sessionContent.map((session, index) => {
@@ -558,13 +585,7 @@ const sessionContent = module.slug === 'theorie-debutant' ? [
         </h3>
         <p class="text-warm-700 dark:text-warm-200">
           <strong>{module.schedule.day}</strong> de la <strong>
-            {module.schedule.week === 'Semaine Théorie' ? (
-              <a href="/modules#organisation-mensuelle" class="text-warm-800 dark:text-warm-100 hover:text-terracotta-600 dark:hover:text-terracotta-400 underline">Semaine Théorie</a>
-            ) : module.schedule.week === 'Semaine Pratique' ? (
-              <a href="/modules#organisation-mensuelle" class="text-warm-800 dark:text-warm-100 hover:text-terracotta-600 dark:hover:text-terracotta-400 underline">Semaine Pratique</a>
-            ) : (
-              module.schedule.week
-            )}
+            <a href="/modules#organisation-mensuelle" class="text-warm-800 dark:text-warm-100 hover:text-terracotta-600 dark:hover:text-terracotta-400 underline">{module.schedule.week}</a>
           </strong> de chaque mois.
           Chaque séance dure <strong>2h30</strong>.
         </p>
@@ -611,22 +632,17 @@ const sessionContent = module.slug === 'theorie-debutant' ? [
   <Section id="pricing" title="Tarifs" className="bg-warm-50 dark:bg-warm-900">
     <div class="max-w-3xl mx-auto">
       <p class="text-lg text-warm-700 dark:text-warm-200 mb-4">
-        Les tarifs sont dégressifs selon le nombre de modules choisis. 
-        Un groupe est constitué dès le début du cycle, et une fois lancé·e, c'est bien de rester sur la suite. 
+        Le tarif est le même quel que soit le module de théorie choisi.
+        Un groupe est constitué dès le début du cycle, et une fois lancé·e, c'est bien de rester sur la suite.
         <strong>Tu peux aussi rejoindre en cours de route sans souci</strong> – on s'adapte à ta situation.
       </p>
       <div class="bg-warm-100 dark:bg-warm-800 rounded-lg p-6 mb-6">
         <p class="text-warm-800 dark:text-warm-100 mb-2">
-          <strong>Exemple :</strong> Si tu choisis uniquement ce module, 
-          c'est <strong class="text-terracotta-700 dark:text-terracotta-300 text-xl">{Math.round(pricingTiers[0].cyclePrice / 5)} €/mois</strong> 
-          (soit {pricingTiers[0].cyclePrice} € pour les 5 mois).
-        </p>
-        <p class="text-warm-700 dark:text-warm-200 text-sm mb-3">
-          Si tu combines plusieurs modules, les tarifs sont dégressifs. 
-          Voir la <a href="/#tarifs" class="text-terracotta-600 dark:text-terracotta-400 underline hover:text-terracotta-700 dark:hover:text-terracotta-300">page d'accueil</a> pour le détail complet.
+          <strong class="text-terracotta-700 dark:text-terracotta-300 text-xl">{price.monthlyPrice} €/mois</strong>
+          (soit {price.cyclePrice} € pour les 5 mois).
         </p>
         <p class="text-warm-700 dark:text-warm-200 text-sm">
-          Plusieurs modalités de paiement sont proposées (en 1 fois, 2 fois ou 3 fois) 
+          Plusieurs modalités de paiement sont proposées (en 1 fois, 2 fois ou 3 fois)
           pour t'accompagner selon ta situation.
         </p>
       </div>

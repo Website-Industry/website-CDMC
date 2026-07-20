@@ -12,13 +12,14 @@ export interface Module {
     week: string;
   };
   dates: string[];
-  niveau: 1 | 2 | 3; // 1 = débutant/sans prérequis, 2 = intermédiaire, 3 = prérequis nécessaires
+  niveau: 1 | 2 | 3 | 4; // 1 = débutant 1, 2 = débutant 2, 3 = intermédiaire 1, 4 = intermédiaire 2
   capacity: {
     min: number;
     max: number;
   };
   comingSoon?: boolean; // Si true, le module est en pause et affiché avec un style atténué
   almostFull?: boolean; // Si true, le module est bientôt complet
+  hidden?: boolean; // Si true, le module est masqué du site (non affiché, page non générée) mais conservé en données
 }
 
 export function formatCapacity(capacity: { min: number; max: number }): string {
@@ -30,14 +31,52 @@ export function formatCapacity(capacity: { min: number; max: number }): string {
 
 export const modules: Module[] = [
   {
-    id: 'theorie-debutant',
-    slug: 'theorie-debutant',
-    title: 'Théorie Débutant',
+    // TODO: contenu de premier jet à retravailler (programme réel à définir)
+    id: 'theorie-debutant-1',
+    slug: 'theorie-debutant-1',
+    title: 'Théorie Débutant 1',
     niveau: 1,
+    shortDescription: 'Pose les tout premiers repères pour aborder la musique sans aucune connaissance préalable.',
+    fullDescription: 'Le point de départ absolu pour découvrir la musique. On démystifie le vocabulaire, on apprend à écouter activement, on pose les repères sonores de base (grave/aigu, pulsation, notes) avant d\'aborder la moindre notion technique. Aucune connaissance préalable n\'est nécessaire, pas même savoir ce qu\'est une gamme.',
+    targetAudience: 'Débutant·es absolu·es qui n\'ont jamais touché à la théorie musicale, ou qui veulent poser des bases solides avant d\'aller plus loin. Aucun prérequis nécessaire.',
+    whatYouDo: [
+      'Découvrir le vocabulaire de base de la musique sans jargon',
+      'Apprendre à repérer une pulsation et un rythme simple',
+      'Différencier grave et aigu, comprendre ce qu\'est une note',
+      'S\'exercer à l\'écoute active sur des exemples concrets',
+      'Poser toutes tes questions, même les plus basiques, sans jugement',
+    ],
+    highlights: [
+      'Point de départ accessible à 100 %, aucun prérequis',
+      'Rythme très progressif, zéro pression',
+      'Prépare en douceur au module Débutant 2',
+      'Groupe de 4 à 9 personnes maximum',
+    ],
+    schedule: {
+      day: 'Lundi',
+      week: 'Semaine Théorie',
+    },
+    dates: [
+      '19 janvier',
+      '16 février',
+      '23 mars',
+      '20 avril',
+      '18 mai',
+    ],
+    capacity: {
+      min: 4,
+      max: 9,
+    },
+  },
+  {
+    id: 'theorie-debutant-2',
+    slug: 'theorie-debutant-2',
+    title: 'Théorie Débutant 2',
+    niveau: 2,
     almostFull: true,
     shortDescription: 'Découvre les bases de la musique de manière décomplexée et pratique.',
     fullDescription: 'Un module pour découvrir les fondamentaux de la musique sans pression. On explore les notes, les intervalles, les accords de base, le tout en jouant, en écoutant et en discutant. Pas de récitation par cœur, juste de la compréhension et du plaisir.',
-    targetAudience: 'Débutant·es absolu·es ou personnes qui veulent reprendre les bases. Aucun prérequis nécessaire.',
+    targetAudience: 'Personnes qui ont déjà quelques repères de base (ou ont suivi Théorie Débutant 1) et veulent commencer à explorer la musique concrètement. Aucun prérequis technique nécessaire.',
     whatYouDo: [
       'Découvrir les notes et leur organisation',
       'Comprendre les intervalles de manière intuitive',
@@ -68,10 +107,10 @@ export const modules: Module[] = [
     },
   },
   {
-    id: 'theorie-intermediaire',
-    slug: 'theorie-intermediaire',
-    title: 'Théorie Intermédiaire',
-    niveau: 2,
+    id: 'theorie-intermediaire-1',
+    slug: 'theorie-intermediaire-1',
+    title: 'Théorie Intermédiaire 1',
+    niveau: 3,
     shortDescription: 'Approfondis ta compréhension musicale et développe ton autonomie.',
     fullDescription: 'Pour celles et ceux qui maîtrisent déjà les bases et veulent aller plus loin. On explore les modes, les fonctions harmoniques, les cadences, les substitutions. Toujours avec une approche pratique et une pédagogie adaptée au groupe.',
     targetAudience: 'Personnes qui connaissent déjà les bases (notes, intervalles, accords majeurs/mineurs) et veulent approfondir.',
@@ -105,14 +144,13 @@ export const modules: Module[] = [
     },
   },
   {
-    id: 'theorie-avancee',
-    slug: 'theorie-avancee',
-    title: 'Théorie Avancée',
-    niveau: 3,
-    comingSoon: true,
+    id: 'theorie-intermediaire-2',
+    slug: 'theorie-intermediaire-2',
+    title: 'Théorie Intermédiaire 2',
+    niveau: 4,
     shortDescription: 'Creuse un sujet spécifique à chaque cours et explore-le dans tous les sens pour une compréhension approfondie.',
-    fullDescription: 'Un module pour celles et ceux qui maîtrisent déjà les concepts intermédiaires et veulent aller plus loin. À chaque séance, on prend un sujet précis et on le détricote dans tous les sens. Une approche de spécialité : un sujet, une séance, une exploration en profondeur.',
-    targetAudience: 'Personnes qui ont maîtrisé les concepts du module Intermédiaire (fonctions harmoniques, cadences, accords enrichis de base) et souhaitent approfondir des sujets spécifiques de manière détaillée. Ce module suppose que ces bases sont acquises et maîtrisées.',
+    fullDescription: 'Un module pour celles et ceux qui maîtrisent déjà les concepts d\'Intermédiaire 1 et veulent aller plus loin. À chaque séance, on prend un sujet précis et on le détricote dans tous les sens. Une approche de spécialité : un sujet, une séance, une exploration en profondeur.',
+    targetAudience: 'Personnes qui ont maîtrisé les concepts du module Intermédiaire 1 (fonctions harmoniques, cadences, accords enrichis de base) et souhaitent approfondir des sujets spécifiques de manière détaillée. Ce module suppose que ces bases sont acquises et maîtrisées.',
     whatYouDo: [
       'Explorer un sujet spécifique par séance en profondeur',
       'Détricoter chaque concept dans tous les sens',
@@ -147,6 +185,7 @@ export const modules: Module[] = [
     slug: 'mao',
     title: 'MAO (Musique Assistée par Ordinateur)',
     niveau: 1,
+    hidden: true,
     shortDescription: 'Crée ta musique avec les outils modernes, de manière accessible et créative.',
     fullDescription: 'Un module pour découvrir la création musicale avec un ordinateur. On explore les DAW (Logic, Ableton, Reaper...), les plugins, la composition, l\'arrangement, le mixage de base. L\'objectif : te donner les clés pour créer ta musique, même si tu débutes.',
     targetAudience: 'Débutant·es ou intermédiaires en MAO. Pas besoin d\'être un·e pro, juste avoir envie de créer.',
@@ -184,6 +223,7 @@ export const modules: Module[] = [
     slug: 'piano',
     title: 'Piano',
     niveau: 1,
+    hidden: true,
     shortDescription: 'Apprends le piano dans une ambiance chill, avec une pédagogie moderne.',
     fullDescription: 'Un module pour découvrir ou progresser au piano. On travaille la technique de base, la lecture (sans pression), l\'accompagnement, l\'improvisation. Toujours en lien avec la théorie, mais de manière pratique et sensorielle.',
     targetAudience: 'Débutant·es ou personnes qui ont quelques bases et veulent progresser. Pas besoin d\'apporter de matériel, piano et synthé disponibles sur place.',
@@ -222,6 +262,7 @@ export const modules: Module[] = [
     title: 'Rythmique',
     niveau: 1,
     comingSoon: true,
+    hidden: true,
     shortDescription: 'Développe ton sens du rythme de manière ludique et efficace.',
     fullDescription: 'Un module pour travailler le rythme, la pulsation, les patterns. On utilise le corps, la voix, des instruments de percussion, des outils visuels. L\'objectif : développer ton feeling rythmique de manière naturelle et agréable.',
     targetAudience: 'Tous niveaux. Que tu aies des difficultés avec le rythme ou que tu veuilles approfondir, ce module est fait pour toi.',
@@ -259,4 +300,3 @@ export const modules: Module[] = [
 export function getModuleBySlug(slug: string): Module | undefined {
   return modules.find((m) => m.slug === slug);
 }
-
