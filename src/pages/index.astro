@@ -2,8 +2,10 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Section from '../components/Section.astro';
 import ModuleCard from '../components/ModuleCard.astro';
+import PersonaCard from '../components/PersonaCard.astro';
 import CTA from '../components/CTA.astro';
 import { modules } from '../data/modules';
+import { personas } from '../data/personas';
 import { price, pricingInfo, paymentOptions } from '../data/pricing';
 import { upcomingCycle } from '../data/cycles';
 ---
@@ -51,6 +53,22 @@ import { upcomingCycle } from '../data/cycles';
           plus efficace que dans un cadre scolaire."
         </p>
       </div>
+    </div>
+  </Section>
+
+  <!-- Pour qui -->
+  <Section id="pour-qui-teaser" title="Tu te reconnais ?">
+    <p class="text-lg text-warm-700 dark:text-warm-200 mb-8 max-w-3xl mx-auto text-center">
+      Quatre profils que je croise souvent à CDMC. Regarde lequel te ressemble le plus,
+      ça t'aidera à savoir par où commencer.
+    </p>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+      {personas.map((persona) => (
+        <PersonaCard persona={persona} compact />
+      ))}
+    </div>
+    <div class="text-center">
+      <CTA href="/pour-qui" text="Découvrir les 4 profils" variant="secondary" />
     </div>
   </Section>
 

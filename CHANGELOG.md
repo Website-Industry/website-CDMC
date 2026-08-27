@@ -5,6 +5,13 @@ Tous les changements notables de ce projet seront documentés dans ce fichier.
 Le format est basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.0.0/),
 et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.8.0] - 2026-08-27
+
+### Added
+- Pages dédiées "Pour qui ?" (`/pour-qui` + `/pour-qui/<slug>`) pour les 4 personas du repositionnement persona-first (L'Intuitif·ve, Le/La Diplômé·e Frustré·e, Le/La Curieux·se Débutant·e, Le/La Producteur·rice Autodidacte)
+- Nouvelle entrée de nav "Pour qui ?", entre Accueil et Modules
+- Teaser personas sur la page d'accueil, renvoyant vers le hub `/pour-qui`
+
 ## [0.7.0] - 2026-07-21
 
 ### Added

@@ -1,0 +1,31 @@
+---
+interface Props {
+  persona: {
+    slug: string;
+    name: string;
+    emoji: string;
+    slogan: string;
+  };
+  compact?: boolean;
+}
+
+const { persona, compact = false } = Astro.props;
+---
+
+<a
+  href={`/pour-qui/${persona.slug}`}
+  class="group block rounded-lg shadow-md hover:shadow-lg transition-shadow p-6 border bg-white dark:bg-warm-800 border-warm-200 dark:border-warm-700 focus:outline-none focus:ring-2 focus:ring-terracotta-500 focus:ring-offset-2"
+>
+  <div class="w-12 h-12 rounded-full bg-terracotta-50 dark:bg-terracotta-900 flex items-center justify-center text-2xl mb-4">
+    {persona.emoji}
+  </div>
+  <h3 class="text-xl font-semibold text-warm-800 dark:text-warm-100 mb-3">
+    {persona.name}
+  </h3>
+  <p class={`italic text-warm-700 dark:text-warm-200 ${compact ? 'mb-3 line-clamp-3' : 'mb-4'}`}>
+    "{persona.slogan}"
+  </p>
+  <span class="inline-block font-medium underline decoration-2 underline-offset-4 text-terracotta-600 dark:text-terracotta-400 group-hover:text-terracotta-700 dark:group-hover:text-terracotta-300">
+    Je me reconnais
+  </span>
+</a>

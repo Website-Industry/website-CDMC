@@ -1,9 +1,19 @@
 ---
 import DarkModeToggle from './DarkModeToggle.astro';
+import { personas } from '../data/personas';
 
 const currentPath = Astro.url.pathname;
 const navItems = [
   { href: '/', label: 'Accueil' },
+  {
+    href: '/pour-qui',
+    label: 'Pour qui ?',
+    children: personas.map((persona) => ({
+      href: `/pour-qui/${persona.slug}`,
+      label: persona.name,
+      emoji: persona.emoji,
+    })),
+  },
   { href: '/modules', label: 'Modules' },
   { href: '/pedagogie', label: 'Pédagogie' },
   { href: '/a-propos', label: 'À propos' },
@@ -24,13 +34,13 @@ const navItems = [
       <div class="flex items-center gap-4 md:gap-6">
         <ul class="flex flex-wrap gap-4 md:gap-6" role="list">
           {navItems.map((item) => {
-            const isActive = currentPath === item.href || 
+            const isActive = currentPath === item.href ||
               (item.href !== '/' && currentPath.startsWith(item.href));
             return (
-              <li>
+              <li class={item.children ? 'relative group' : undefined}>
                 <a
                   href={item.href}
-                  class={`px-2 py-1 rounded transition-colors focus:outline-none focus:ring-2 focus:ring-terracotta-500 focus:ring-offset-2 ${
+                  class={`inline-flex items-center gap-1 px-2 py-1 rounded transition-colors focus:outline-none focus:ring-2 focus:ring-terracotta-500 focus:ring-offset-2 ${
                     isActive
                       ? 'text-terracotta-700 dark:text-terracotta-400 font-semibold underline decoration-2 underline-offset-4'
                       : 'text-warm-700 dark:text-warm-200 hover:text-terracotta-600 dark:hover:text-terracotta-400'
@@ -38,7 +48,35 @@ const navItems = [
                   aria-current={isActive ? 'page' : undefined}
                 >
                   {item.label}
+                  {item.children && (
+                    <svg
+                      class="w-4 h-4 transition-transform group-hover:rotate-180 group-focus-within:rotate-180"
+                      viewBox="0 0 20 20"
+                      fill="currentColor"
+                      aria-hidden="true"
+                    >
+                      <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+                    </svg>
+                  )}
                 </a>
+                {item.children && (
+                  <ul
+                    class="absolute left-0 top-full mt-1 min-w-[240px] bg-white dark:bg-warm-800 border border-warm-200 dark:border-warm-700 rounded-lg shadow-lg py-2 z-10 invisible opacity-0 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 transition-opacity duration-150"
+                    role="list"
+                  >
+                    {item.children.map((child) => (
+                      <li>
+                        <a
+                          href={child.href}
+                          class="flex items-center gap-2 px-4 py-2 text-warm-700 dark:text-warm-200 hover:bg-warm-50 dark:hover:bg-warm-700 hover:text-terracotta-600 dark:hover:text-terracotta-400 transition-colors"
+                        >
+                          <span aria-hidden="true">{child.emoji}</span>
+                          <span>{child.label}</span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </li>
             );
           })}
@@ -48,4 +86,3 @@ const navItems = [
     </div>
   </nav>
 </header>
-

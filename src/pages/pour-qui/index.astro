@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Section from '../../components/Section.astro';
+import PersonaCard from '../../components/PersonaCard.astro';
+import CTA from '../../components/CTA.astro';
+import { personas } from '../../data/personas';
+---
+
+<BaseLayout
+  title="Pour qui ? | CDMC"
+  description="Quatre profils, quatre façons d'arriver à la musique. Trouve celui qui te ressemble avant de choisir ton module de théorie musicale à Toulouse."
+>
+  <Section id="pour-qui" title="Pour qui ?">
+    <p class="text-lg text-warm-700 dark:text-warm-200 mb-8 max-w-3xl mx-auto text-center">
+      Avant de te parler de niveaux et de modules, je préfère te parler de toi.
+      Voici quatre profils que je croise souvent à CDMC — regarde lequel te ressemble le plus,
+      ça t'aidera à savoir par où commencer.
+    </p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+      {personas.map((persona) => (
+        <PersonaCard persona={persona} />
+      ))}
+    </div>
+    <div class="text-center">
+      <p class="text-warm-700 dark:text-warm-200 mb-4">
+        Tu ne te reconnais dans aucun de ces profils ? Pas grave, tu peux quand même
+        voir directement les modules ou me poser la question.
+      </p>
+      <div class="flex flex-wrap gap-4 justify-center">
+        <CTA href="/modules" text="Voir tous les modules" variant="secondary" />
+        <CTA href="/contact" text="Poser une question" variant="secondary" />
+      </div>
+    </div>
+  </Section>
+</BaseLayout>
