@@ -27,114 +27,6 @@ function formatModuleName(targetSlug: string): string {
   return target.technicalName ? `${target.title} (${target.technicalName})` : target.title;
 }
 
-// Contenu des séances pour Les Repères — étapes du cycle, pas liées à une date précise
-const sessionContent = module.slug === 'theorie-debutant-2' ? [
-  {
-    number: 1,
-    title: 'Bases gammes & accords + mineure naturelle',
-    objective: 'consolider le socle commun.',
-    content: {
-      rappels: [
-        "Qu'est-ce qu'une gamme",
-        'Intervalles de la gamme majeure',
-        'Gammes majeures dans tous les tons',
-        'Harmonisation de la gamme majeure',
-        'Accords de triades : M / m / dim',
-        'Fonctions des degrés I, IV, V, VII',
-        'Accords majeurs, mineurs, diminués',
-      ],
-      decouverte: {
-        title: 'Découverte de la gamme mineure naturelle :',
-        items: [
-          'Intervalles',
-          'Harmonisation',
-          'Mise en pratique (clavier / MAO)',
-        ],
-      },
-    },
-  },
-  {
-    number: 2,
-    title: 'Les gammes mineures',
-    objective: 'comprendre les variantes de la mineure et leur rôle harmonique.',
-    content: {
-      rappel: ['Gamme mineure naturelle'],
-      harmonique: {
-        title: 'Gamme mineure harmonique :',
-        items: ['Sensible, tension'],
-      },
-      melodique: {
-        title: 'Gamme mineure mélodique :',
-        items: ['Logique fonctionnelle'],
-      },
-      comparaison: {
-        title: 'Comparaison des 3 gammes mineures',
-        items: [
-          'Harmonisation (triades)',
-          'Écoute et applications musicales',
-        ],
-      },
-    },
-  },
-  {
-    number: 3,
-    title: 'Accords de 7e & fonctions harmoniques',
-    objective: 'enrichir l\'harmonie et structurer les progressions.',
-    content: {
-      construction: {
-        title: 'Construction des accords de 7e :',
-        items: ['Maj7, 7, m7, m7♭5, dim7 (approche simple)'],
-      },
-      harmonisation: 'Harmonisation de la gamme majeure en accords de 7e',
-      fonctions: {
-        title: 'Fonctions harmoniques :',
-        items: [
-          'Tonique / Sous-dominante / Dominante',
-          'Introduction du II – V – I',
-          'En majeur',
-          'Mise en pratique et écoute',
-        ],
-      },
-    },
-  },
-  {
-    number: 4,
-    title: 'Accords suspendus & enrichis',
-    objective: 'comprendre la couleur et la tension non fonctionnelle.',
-    content: {
-      suspendus: {
-        title: 'Accords sus2 / sus4 :',
-        items: ['Notion de suspension / résolution'],
-      },
-      enrichis: {
-        title: 'Accords enrichis :',
-        items: [
-          'add9, 9, 11, 13 (logique générale)',
-          'Couleur vs fonction',
-          'Analyse de progressions courantes',
-        ],
-      },
-    },
-  },
-  {
-    number: 5,
-    title: 'Gammes pentatoniques, blues & synthèse',
-    objective: 'relier théorie, jeu et improvisation.',
-    content: {
-      pentatoniques: {
-        title: 'Gammes pentatoniques :',
-        items: ['Majeure / mineure'],
-      },
-      blues: {
-        title: 'Gamme blues :',
-        items: ['Blue note'],
-      },
-      lien: 'Lien gammes ↔ accords',
-      impro: 'Impro guidée',
-      synthese: 'Synthèse globale du cycle',
-    },
-  },
-] : null;
 ---
 
 <BaseLayout
@@ -338,194 +230,62 @@ const sessionContent = module.slug === 'theorie-debutant-2' ? [
     </div>
   </Section>
 
-  <!-- Contenu détaillé des séances (Les Repères uniquement) -->
-  {module.slug === 'theorie-debutant-2' && sessionContent && (
+  <!-- Contenu détaillé des séances -->
+  {module.sessionContent && (
     <Section id="detailed-content" title="Contenu détaillé des séances" className="bg-warm-50 dark:bg-warm-900">
       <div class="max-w-4xl mx-auto space-y-8">
-        {sessionContent.map((session) => (
+        {module.sessionContent.map((session) => (
           <div class="rounded-lg shadow-md overflow-hidden border border-warm-200 dark:border-warm-700 bg-white dark:bg-warm-800">
-            <div class="flex items-center gap-4 p-6 pb-4 bg-gradient-to-r from-terracotta-50 dark:from-terracotta-900/40 to-transparent">
+            <div class="flex items-center gap-4 p-6 pb-4 bg-gradient-to-r from-terracotta-50 dark:from-terracotta-900/40 to-transparent flex-wrap">
               <div class="w-10 h-10 shrink-0 rounded-full bg-terracotta-600 dark:bg-terracotta-500 text-white font-bold flex items-center justify-center">
                 {session.number}
               </div>
               <h3 class="text-xl md:text-2xl font-semibold text-warm-800 dark:text-warm-100">
                 {session.title}
               </h3>
+              {session.bonus && (
+                <span class="px-2 py-1 text-xs font-medium bg-warm-200 dark:bg-warm-700 text-warm-600 dark:text-warm-300 rounded">
+                  Bonus — cycle de 5 mois
+                </span>
+              )}
             </div>
-            <div class="px-6">
+            <div class="px-6 pt-3 flex items-center justify-between gap-3 flex-wrap">
               <p class="inline-block text-sm font-medium mb-4 px-3 py-1.5 rounded-full bg-terracotta-100 dark:bg-terracotta-900 text-terracotta-700 dark:text-terracotta-300">
                 🎯 {session.objective}
               </p>
+              <a
+                href="#"
+                title="Bientôt disponible"
+                class="inline-flex items-center gap-1.5 mb-4 text-sm font-medium text-warm-500 dark:text-warm-400 hover:text-terracotta-600 dark:hover:text-terracotta-400 transition-colors"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v12m0 0l-4-4m4 4l4-4M4 20h16" />
+                </svg>
+                Télécharger la fiche récap
+              </a>
             </div>
             <div class="px-6 pb-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {session.content.rappels && (
-                <div class="bg-warm-50 dark:bg-warm-900/60 border border-warm-200 dark:border-warm-700 rounded-lg p-4">
-                  <h4 class="text-sm font-semibold uppercase tracking-wide mb-2 text-warm-500 dark:text-warm-400">Rappels</h4>
-                  <ul class="space-y-1.5 text-warm-700 dark:text-warm-200">
-                    {session.content.rappels.map((item) => (
-                      <li class="flex items-start"><span class="text-warm-400 dark:text-warm-500 mr-2">•</span>{item}</li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-              {session.content.rappel && (
-                <div class="bg-warm-50 dark:bg-warm-900/60 border border-warm-200 dark:border-warm-700 rounded-lg p-4">
-                  <h4 class="text-sm font-semibold uppercase tracking-wide mb-2 text-warm-500 dark:text-warm-400">Rappel</h4>
-                  <ul class="space-y-1.5 text-warm-700 dark:text-warm-200">
-                    {session.content.rappel.map((item) => (
-                      <li class="flex items-start"><span class="text-warm-400 dark:text-warm-500 mr-2">•</span>{item}</li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-              {session.content.decouverte && (
-                <div class="bg-terracotta-50 dark:bg-terracotta-900/20 border border-terracotta-100 dark:border-terracotta-800 rounded-lg p-4">
-                  <h4 class="text-sm font-semibold mb-2 text-terracotta-700 dark:text-terracotta-300">
-                    {session.content.decouverte.title}
-                  </h4>
-                  <ul class="space-y-1.5 text-warm-700 dark:text-warm-200">
-                    {session.content.decouverte.items.map((item) => (
-                      <li class="flex items-start"><span class="text-terracotta-500 dark:text-terracotta-400 mr-2">•</span>{item}</li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-              {session.content.harmonique && (
-                <div class="bg-terracotta-50 dark:bg-terracotta-900/20 border border-terracotta-100 dark:border-terracotta-800 rounded-lg p-4">
-                  <h4 class="text-sm font-semibold mb-2 text-terracotta-700 dark:text-terracotta-300">
-                    {session.content.harmonique.title}
-                  </h4>
-                  <ul class="space-y-1.5 text-warm-700 dark:text-warm-200">
-                    {session.content.harmonique.items.map((item) => (
-                      <li class="flex items-start"><span class="text-terracotta-500 dark:text-terracotta-400 mr-2">•</span>{item}</li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-              {session.content.melodique && (
-                <div class="bg-terracotta-50 dark:bg-terracotta-900/20 border border-terracotta-100 dark:border-terracotta-800 rounded-lg p-4">
-                  <h4 class="text-sm font-semibold mb-2 text-terracotta-700 dark:text-terracotta-300">
-                    {session.content.melodique.title}
-                  </h4>
-                  <ul class="space-y-1.5 text-warm-700 dark:text-warm-200">
-                    {session.content.melodique.items.map((item) => (
-                      <li class="flex items-start"><span class="text-terracotta-500 dark:text-terracotta-400 mr-2">•</span>{item}</li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-              {session.content.comparaison && (
-                <div class="bg-terracotta-50 dark:bg-terracotta-900/20 border border-terracotta-100 dark:border-terracotta-800 rounded-lg p-4">
-                  <h4 class="text-sm font-semibold mb-2 text-terracotta-700 dark:text-terracotta-300">
-                    {session.content.comparaison.title}
-                  </h4>
-                  <ul class="space-y-1.5 text-warm-700 dark:text-warm-200">
-                    {session.content.comparaison.items.map((item) => (
-                      <li class="flex items-start"><span class="text-terracotta-500 dark:text-terracotta-400 mr-2">•</span>{item}</li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-              {session.content.construction && (
-                <div class="bg-terracotta-50 dark:bg-terracotta-900/20 border border-terracotta-100 dark:border-terracotta-800 rounded-lg p-4">
-                  <h4 class="text-sm font-semibold mb-2 text-terracotta-700 dark:text-terracotta-300">
-                    {session.content.construction.title}
-                  </h4>
-                  <ul class="space-y-1.5 text-warm-700 dark:text-warm-200">
-                    {session.content.construction.items.map((item) => (
-                      <li class="flex items-start"><span class="text-terracotta-500 dark:text-terracotta-400 mr-2">•</span>{item}</li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-              {session.content.harmonisation && (
-                <div class="bg-terracotta-50 dark:bg-terracotta-900/20 border border-terracotta-100 dark:border-terracotta-800 rounded-lg p-4 flex items-center">
-                  <h4 class="text-sm font-semibold text-terracotta-700 dark:text-terracotta-300">
-                    {session.content.harmonisation}
-                  </h4>
-                </div>
-              )}
-              {session.content.fonctions && (
-                <div class="bg-terracotta-50 dark:bg-terracotta-900/20 border border-terracotta-100 dark:border-terracotta-800 rounded-lg p-4">
-                  <h4 class="text-sm font-semibold mb-2 text-terracotta-700 dark:text-terracotta-300">
-                    {session.content.fonctions.title}
-                  </h4>
-                  <ul class="space-y-1.5 text-warm-700 dark:text-warm-200">
-                    {session.content.fonctions.items.map((item) => (
-                      <li class="flex items-start"><span class="text-terracotta-500 dark:text-terracotta-400 mr-2">•</span>{item}</li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-              {session.content.suspendus && (
-                <div class="bg-terracotta-50 dark:bg-terracotta-900/20 border border-terracotta-100 dark:border-terracotta-800 rounded-lg p-4">
-                  <h4 class="text-sm font-semibold mb-2 text-terracotta-700 dark:text-terracotta-300">
-                    {session.content.suspendus.title}
-                  </h4>
-                  <ul class="space-y-1.5 text-warm-700 dark:text-warm-200">
-                    {session.content.suspendus.items.map((item) => (
-                      <li class="flex items-start"><span class="text-terracotta-500 dark:text-terracotta-400 mr-2">•</span>{item}</li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-              {session.content.enrichis && (
-                <div class="bg-terracotta-50 dark:bg-terracotta-900/20 border border-terracotta-100 dark:border-terracotta-800 rounded-lg p-4">
-                  <h4 class="text-sm font-semibold mb-2 text-terracotta-700 dark:text-terracotta-300">
-                    {session.content.enrichis.title}
-                  </h4>
-                  <ul class="space-y-1.5 text-warm-700 dark:text-warm-200">
-                    {session.content.enrichis.items.map((item) => (
-                      <li class="flex items-start"><span class="text-terracotta-500 dark:text-terracotta-400 mr-2">•</span>{item}</li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-              {session.content.pentatoniques && (
-                <div class="bg-terracotta-50 dark:bg-terracotta-900/20 border border-terracotta-100 dark:border-terracotta-800 rounded-lg p-4">
-                  <h4 class="text-sm font-semibold mb-2 text-terracotta-700 dark:text-terracotta-300">
-                    {session.content.pentatoniques.title}
-                  </h4>
-                  <ul class="space-y-1.5 text-warm-700 dark:text-warm-200">
-                    {session.content.pentatoniques.items.map((item) => (
-                      <li class="flex items-start"><span class="text-terracotta-500 dark:text-terracotta-400 mr-2">•</span>{item}</li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-              {session.content.blues && (
-                <div class="bg-terracotta-50 dark:bg-terracotta-900/20 border border-terracotta-100 dark:border-terracotta-800 rounded-lg p-4">
-                  <h4 class="text-sm font-semibold mb-2 text-terracotta-700 dark:text-terracotta-300">
-                    {session.content.blues.title}
-                  </h4>
-                  <ul class="space-y-1.5 text-warm-700 dark:text-warm-200">
-                    {session.content.blues.items.map((item) => (
-                      <li class="flex items-start"><span class="text-terracotta-500 dark:text-terracotta-400 mr-2">•</span>{item}</li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-              {session.content.lien && (
-                <div class="bg-terracotta-50 dark:bg-terracotta-900/20 border border-terracotta-100 dark:border-terracotta-800 rounded-lg p-4 flex items-center">
-                  <h4 class="text-sm font-semibold text-terracotta-700 dark:text-terracotta-300">
-                    {session.content.lien}
-                  </h4>
-                </div>
-              )}
-              {session.content.impro && (
-                <div class="bg-terracotta-50 dark:bg-terracotta-900/20 border border-terracotta-100 dark:border-terracotta-800 rounded-lg p-4 flex items-center">
-                  <h4 class="text-sm font-semibold text-terracotta-700 dark:text-terracotta-300">
-                    {session.content.impro}
-                  </h4>
-                </div>
-              )}
-              {session.content.synthese && (
-                <div class="bg-terracotta-50 dark:bg-terracotta-900/20 border border-terracotta-100 dark:border-terracotta-800 rounded-lg p-4 flex items-center">
-                  <h4 class="text-sm font-semibold text-terracotta-700 dark:text-terracotta-300">
-                    {session.content.synthese}
-                  </h4>
-                </div>
-              )}
+              {session.blocks.map((block) => (
+                block.type === 'rappel' ? (
+                  <div class="bg-warm-50 dark:bg-warm-900/60 border border-warm-200 dark:border-warm-700 rounded-lg p-4">
+                    <h4 class="text-sm font-semibold uppercase tracking-wide mb-2 text-warm-500 dark:text-warm-400">{block.title}</h4>
+                    <ul class="space-y-1.5 text-warm-700 dark:text-warm-200">
+                      {block.items.map((item) => (
+                        <li class="flex items-start"><span class="text-warm-400 dark:text-warm-500 mr-2">•</span>{item}</li>
+                      ))}
+                    </ul>
+                  </div>
+                ) : (
+                  <div class="bg-terracotta-50 dark:bg-terracotta-900/20 border border-terracotta-100 dark:border-terracotta-800 rounded-lg p-4">
+                    <h4 class="text-sm font-semibold mb-2 text-terracotta-700 dark:text-terracotta-300">{block.title}</h4>
+                    <ul class="space-y-1.5 text-warm-700 dark:text-warm-200">
+                      {block.items.map((item) => (
+                        <li class="flex items-start"><span class="text-terracotta-500 dark:text-terracotta-400 mr-2">•</span>{item}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )
+              ))}
             </div>
           </div>
         ))}
