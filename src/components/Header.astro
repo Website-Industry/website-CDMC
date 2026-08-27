@@ -1,6 +1,7 @@
 ---
 import DarkModeToggle from './DarkModeToggle.astro';
 import { personas } from '../data/personas';
+import { modules } from '../data/modules';
 
 const currentPath = Astro.url.pathname;
 const navItems = [
@@ -14,7 +15,17 @@ const navItems = [
       emoji: persona.emoji,
     })),
   },
-  { href: '/modules', label: 'Modules' },
+  {
+    href: '/modules',
+    label: 'Modules',
+    children: modules
+      .filter((module) => !module.hidden)
+      .map((module) => ({
+        href: `/modules/${module.slug}`,
+        label: module.title,
+        emoji: module.emoji,
+      })),
+  },
   { href: '/pedagogie', label: 'Pédagogie' },
   { href: '/a-propos', label: 'À propos' },
   { href: '/contact', label: 'Contact' },

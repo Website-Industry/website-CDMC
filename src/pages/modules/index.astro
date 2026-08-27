@@ -7,117 +7,18 @@ import { modules } from '../../data/modules';
 import { pricingInfo } from '../../data/pricing';
 import { cycles } from '../../data/cycles';
 
-// Fonction pour déterminer si une date est passée
-function isDatePast(dateStr: string): boolean {
-  const now = new Date();
-
-  const monthNames: Record<string, number> = {
-    'janvier': 0,
-    'février': 1,
-    'mars': 2,
-    'avril': 3,
-    'mai': 4,
-    'juin': 5,
-    'juillet': 6,
-    'août': 7,
-    'septembre': 8,
-    'octobre': 9,
-    'novembre': 10,
-    'décembre': 11,
-  };
-  
-  const match = dateStr.match(/^(\d+)\s+(.+)$/);
-  if (!match) return false;
-  
-  const day = parseInt(match[1]);
-  const monthName = match[2].toLowerCase();
-  const month = monthNames[monthName];
-  
-  if (month === undefined) return false;
-  
-  // On assume que les dates sont dans l'année du cycle actif
-  const date = new Date(pricingInfo.cycleYear, month, day);
-  return date < now;
-}
-
-// Préparer les données pour le tableau récapitulatif des dates
-const niveauLabels: Record<1 | 2 | 3 | 4, string> = {
-  1: 'Débutant 1',
-  2: 'Débutant 2',
-  3: 'Intermédiaire 1',
-  4: 'Intermédiaire 2',
-};
-
-const allDates: Array<{
-  date: string;
-  week: string;
-  course: string;
-  day: string;
-  slug: string;
-  comingSoon: boolean;
-  almostFull: boolean;
-  isPast: boolean;
-}> = [];
-
-modules.filter((module) => !module.hidden).forEach((module) => {
-  const niveauLabel = niveauLabels[module.niveau];
-  // Afficher le niveau seulement pour les modules de théorie (qui ont plusieurs niveaux)
-  // Pour les modules pratiques, on affiche juste le titre
-  const isTheoryModule = module.title.includes('Théorie');
-  const courseLabel = isTheoryModule 
-    ? `${module.title} (${niveauLabel})`
-    : module.title;
-  
-  module.dates.forEach((date) => {
-    allDates.push({
-      date,
-      week: module.schedule.week,
-      course: courseLabel,
-      day: module.schedule.day,
-      slug: module.slug,
-      comingSoon: module.comingSoon || false,
-      almostFull: module.almostFull || false,
-      isPast: isDatePast(date),
-    });
-  });
-});
-
-// Trier par date (approximation simple pour l'affichage)
-const monthOrder: Record<string, number> = {
-  'janvier': 1,
-  'février': 2,
-  'mars': 3,
-  'avril': 4,
-  'mai': 5,
-};
-
-allDates.sort((a, b) => {
-  const aMonth = Object.keys(monthOrder).find(m => a.date.includes(m)) || '';
-  const bMonth = Object.keys(monthOrder).find(m => b.date.includes(m)) || '';
-  const aMonthNum = monthOrder[aMonth] || 0;
-  const bMonthNum = monthOrder[bMonth] || 0;
-  
-  if (aMonthNum !== bMonthNum) {
-    return aMonthNum - bMonthNum;
-  }
-  
-  // Si même mois, trier par jour
-  const aDay = parseInt(a.date.match(/^\d+/)?.[0] || '0');
-  const bDay = parseInt(b.date.match(/^\d+/)?.[0] || '0');
-  return aDay - bDay;
-});
 ---
 
 <BaseLayout
   title="Les modules | CDMC"
-  description="Découvre les modules de théorie musicale CDMC : Débutant 1, Débutant 2, Intermédiaire 1, Intermédiaire 2. Cours de musique à Toulouse pour débutant·es et intermédiaires."
+  description="Découvre mes modules de théorie musicale : Le Déclic, Les Repères, La Structure, L'Exploration. Cours de musique à Toulouse pour débutant·es et intermédiaires."
 >
   <Section id="modules-list" title="Les modules CDMC">
     <p class="text-lg text-warm-700 dark:text-warm-200 mb-8 max-w-3xl mx-auto text-center">
       Quatre modules de théorie musicale, un parcours progressif du tout premier pas
       à l'exploration approfondie. Choisis celui qui correspond à ton niveau actuel.
     </p>
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
       {modules
         .filter((module) => !module.hidden)
         .sort((a, b) => (a.comingSoon ? 1 : 0) - (b.comingSoon ? 1 : 0))
@@ -142,7 +43,7 @@ allDates.sort((a, b) => {
             </li>
             <li class="flex items-start">
               <span class="text-terracotta-600 mr-2">•</span>
-              <span>Cycle de <strong>{pricingInfo.cycleDuration} mois</strong> ({pricingInfo.cycleMonths})</span>
+              <span>Cycle de <strong>4 ou 5 mois</strong> — <a href="#historique-cycles" class="text-warm-800 dark:text-warm-100 hover:text-terracotta-600 dark:hover:text-terracotta-400 underline">voir le calendrier des cycles</a></span>
             </li>
             <li class="flex items-start">
               <span class="text-terracotta-600 mr-2">•</span>
@@ -156,7 +57,7 @@ allDates.sort((a, b) => {
             Rejoindre le groupe
           </h3>
           <p class="text-warm-700 dark:text-warm-200">
-            Un groupe est constitué dès le début du cycle ({pricingInfo.cycleMonths}), et une fois lancé·e,
+            Un groupe est constitué dès le début du cycle, et une fois lancé·e,
             c'est bien de rester sur la suite pour une progression continue.
             <strong>Tu peux aussi rejoindre en cours de route sans souci</strong> – on s'adapte à ta situation 
             et on te remet à niveau si besoin. Chaque séance est importante dans le parcours d'apprentissage.
@@ -166,136 +67,17 @@ allDates.sort((a, b) => {
     </div>
   </Section>
 
-  <!-- Organisation mensuelle -->
-  <Section id="organisation-mensuelle" title="Organisation mensuelle">
-    <div class="max-w-3xl mx-auto space-y-6">
-      <div>
-        <p class="text-lg text-warm-700 dark:text-warm-200 mb-6">
-          Les séances ont lieu dans <strong>la même semaine de chaque mois</strong>,
-          un jour dédié par niveau :
-        </p>
-
-        <div class="bg-white dark:bg-warm-800 rounded-lg shadow-md p-6 border border-warm-200 dark:border-warm-700 space-y-6 mb-6">
-          <div>
-            <ul class="space-y-2 text-warm-700 dark:text-warm-200 ml-4">
-              <li>• <strong>Lundi</strong> : Théorie Débutant 1</li>
-              <li>• <strong>Mardi</strong> : Théorie Débutant 2</li>
-              <li>• <strong>Mercredi</strong> : Théorie Intermédiaire 1</li>
-              <li>• <strong>Jeudi</strong> : Théorie Intermédiaire 2</li>
-            </ul>
-            <p class="text-warm-600 dark:text-warm-300 text-sm mt-3 italic">
-              Chaque niveau a sa propre séance mensuelle, pour permettre un enseignement
-              adapté et progressif à chaque étape du parcours.
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </Section>
-
-  <!-- Tableau récapitulatif des dates -->
-  <Section id="dates-recap" title="Vue d'ensemble des dates" className="bg-warm-50 dark:bg-warm-900">
-    <div class="max-w-4xl mx-auto space-y-6">
-      <div>
-        <p class="text-lg text-warm-700 dark:text-warm-200 mb-6">
-          Voici le planning complet de toutes les séances pour le cycle de {pricingInfo.cycleMonths}.
-          Les dates sont organisées chronologiquement pour te donner une vue d'ensemble.
-        </p>
-
-        <div class="overflow-x-auto">
-          <table class="w-full border-collapse bg-white dark:bg-warm-800 rounded-lg shadow-md">
-            <thead>
-              <tr class="bg-warm-200 dark:bg-warm-700">
-                <th class="border border-warm-300 dark:border-warm-600 px-4 py-3 text-left font-semibold text-warm-800 dark:text-warm-100">
-                  Semaine
-                </th>
-                <th class="border border-warm-300 dark:border-warm-600 px-4 py-3 text-left font-semibold text-warm-800 dark:text-warm-100">
-                  Jour
-                </th>
-                <th class="border border-warm-300 dark:border-warm-600 px-4 py-3 text-left font-semibold text-warm-800 dark:text-warm-100">
-                  Cours et niveau
-                </th>
-                <th class="border border-warm-300 dark:border-warm-600 px-4 py-3 text-left font-semibold text-warm-800 dark:text-warm-100">
-                  Date
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {allDates.map((item, index) => {
-                const isPast = item.isPast;
-                return (
-                  <tr class={`${index % 2 === 0 ? 'bg-white dark:bg-warm-800' : 'bg-warm-50 dark:bg-warm-700'} ${item.comingSoon || isPast ? 'opacity-60' : ''}`}>
-                    <td class="border border-warm-300 dark:border-warm-600 px-4 py-3">
-                      <span class={`font-medium ${isPast ? 'text-warm-500 dark:text-warm-400' : 'text-warm-700 dark:text-warm-200'}`}>
-                        {item.week}
-                      </span>
-                    </td>
-                    <td class="border border-warm-300 dark:border-warm-600 px-4 py-3">
-                      <span class={isPast ? 'text-warm-500 dark:text-warm-400' : 'text-warm-700 dark:text-warm-200'}>
-                        {item.day}
-                      </span>
-                    </td>
-                    <td class="border border-warm-300 dark:border-warm-600 px-4 py-3">
-                      <div class="flex items-center gap-2">
-                        <a href={`/modules/${item.slug}`} class={`underline font-medium ${
-                          item.comingSoon 
-                            ? 'text-warm-400 dark:text-warm-500 hover:text-warm-500 dark:hover:text-warm-400' 
-                            : isPast
-                            ? 'text-warm-500 dark:text-warm-400 hover:text-warm-600 dark:hover:text-warm-300'
-                            : 'text-terracotta-600 dark:text-terracotta-400 hover:text-terracotta-700 dark:hover:text-terracotta-300'
-                        }`}>
-                          {item.course}
-                        </a>
-                        {item.comingSoon && (
-                          <span class="px-2 py-0.5 text-xs font-medium bg-warm-200 dark:bg-warm-700 text-warm-600 dark:text-warm-300 rounded">
-                            Prochainement
-                          </span>
-                        )}
-                        {item.almostFull && (
-                          <span class="px-2 py-0.5 text-xs font-medium bg-terracotta-100 dark:bg-terracotta-900 text-terracotta-700 dark:text-terracotta-300 rounded">
-                            Bientôt complet
-                          </span>
-                        )}
-                      </div>
-                    </td>
-                    <td class="border border-warm-300 dark:border-warm-600 px-4 py-3">
-                      <div class="flex items-center gap-2">
-                        <span class={`font-medium ${isPast ? 'text-warm-500 dark:text-warm-400' : 'text-warm-700 dark:text-warm-200'}`}>
-                          {item.date} {pricingInfo.cycleYear}
-                        </span>
-                        {isPast && (
-                          <span class="px-2 py-0.5 text-xs font-medium bg-warm-200 dark:bg-warm-700 text-warm-600 dark:text-warm-300 rounded">
-                            Passée
-                          </span>
-                        )}
-                      </div>
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
-
-        <div class="bg-warm-100 dark:bg-warm-800 rounded-lg p-6 mt-6">
-          <p class="text-warm-800 dark:text-warm-100 font-medium mb-2">
-            📅 Note importante
-          </p>
-          <p class="text-warm-700 dark:text-warm-200 text-sm">
-            Toutes les séances durent <strong>2h30</strong>. Les dates peuvent être ajustées en cas de nécessité,
-            mais le planning général reste stable sur la même semaine de chaque mois.
-            Si tu as des questions sur une date spécifique, n'hésite pas à me contacter.
-          </p>
-        </div>
-      </div>
-    </div>
-  </Section>
-
   <!-- Historique des cycles -->
-  <Section id="historique-cycles" title="Nos cycles">
+  <Section id="historique-cycles" title="Les cycles">
     <div class="max-w-3xl mx-auto">
+      <p class="text-lg text-warm-700 dark:text-warm-200 mb-4">
+        Plutôt que de fonctionner à l'année, je découpe le calendrier en <strong>cycles</strong> — environ un
+        semestre chacun — pour garder un engagement léger plutôt qu'une inscription sur douze mois d'un coup.
+        Un cycle <strong>Automne-Hiver</strong> (de septembre à décembre) alterne avec un cycle
+        <strong>Printemps-Été</strong> (de janvier à mai).
+      </p>
       <p class="text-lg text-warm-700 dark:text-warm-200 mb-6">
-        CDMC fonctionne par cycles successifs. Voici l'historique et les prochaines échéances.
+        Voici l'historique et les prochaines échéances.
       </p>
       <div class="overflow-x-auto">
         <table class="w-full border-collapse bg-white dark:bg-warm-800 rounded-lg shadow-md">
@@ -308,23 +90,34 @@ allDates.sort((a, b) => {
                 Période
               </th>
               <th class="border border-warm-300 dark:border-warm-600 px-4 py-3 text-left font-semibold text-warm-800 dark:text-warm-100">
+                Durée
+              </th>
+              <th class="border border-warm-300 dark:border-warm-600 px-4 py-3 text-left font-semibold text-warm-800 dark:text-warm-100">
                 Statut
               </th>
             </tr>
           </thead>
           <tbody>
             {cycles.map((cycle, index) => {
-              const statusLabel = cycle.status === 'past' ? 'Terminé' : cycle.status === 'active' ? 'En cours' : 'À venir';
-              const statusClass = cycle.status === 'active'
-                ? 'bg-terracotta-100 dark:bg-terracotta-900 text-terracotta-800 dark:text-terracotta-200'
+              const isActive = cycle.status === 'active';
+              const statusLabel = cycle.status === 'past' ? 'Terminé' : isActive ? 'En cours' : 'À venir';
+              const statusClass = isActive
+                ? 'bg-terracotta-600 dark:bg-terracotta-500 text-white'
                 : 'bg-warm-200 dark:bg-warm-700 text-warm-700 dark:text-warm-200';
               return (
-                <tr class={index % 2 === 0 ? 'bg-white dark:bg-warm-800' : 'bg-warm-50 dark:bg-warm-700'}>
-                  <td class="border border-warm-300 dark:border-warm-600 px-4 py-3 text-warm-800 dark:text-warm-100 font-medium">
+                <tr class={
+                  isActive
+                    ? 'bg-terracotta-50 dark:bg-terracotta-900/40 border-l-4 border-terracotta-500 dark:border-terracotta-400'
+                    : index % 2 === 0 ? 'bg-white dark:bg-warm-800' : 'bg-warm-50 dark:bg-warm-700'
+                }>
+                  <td class={`border border-warm-300 dark:border-warm-600 px-4 py-3 ${isActive ? 'text-terracotta-800 dark:text-terracotta-200 font-bold' : 'text-warm-800 dark:text-warm-100 font-medium'}`}>
                     {cycle.label}
                   </td>
-                  <td class="border border-warm-300 dark:border-warm-600 px-4 py-3 text-warm-700 dark:text-warm-200">
+                  <td class={`border border-warm-300 dark:border-warm-600 px-4 py-3 ${isActive ? 'text-terracotta-800 dark:text-terracotta-200 font-semibold' : 'text-warm-700 dark:text-warm-200'}`}>
                     {cycle.period}
+                  </td>
+                  <td class={`border border-warm-300 dark:border-warm-600 px-4 py-3 ${isActive ? 'text-terracotta-800 dark:text-terracotta-200 font-semibold' : 'text-warm-700 dark:text-warm-200'}`}>
+                    {cycle.months.length} mois
                   </td>
                   <td class="border border-warm-300 dark:border-warm-600 px-4 py-3">
                     <span class={`px-2 py-1 text-xs font-medium rounded ${statusClass}`}>

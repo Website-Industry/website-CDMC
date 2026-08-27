@@ -2,6 +2,9 @@ export interface Module {
   id: string;
   slug: string;
   title: string;
+  technicalName?: string; // niveau sans "Théorie" (ex: "Débutant 1") — affiché en badge à côté du nom de branding
+  emoji?: string;
+  slogan?: string;
   shortDescription: string;
   fullDescription: string;
   targetAudience: string;
@@ -34,7 +37,10 @@ export const modules: Module[] = [
     // TODO: contenu de premier jet à retravailler (programme réel à définir)
     id: 'theorie-debutant-1',
     slug: 'theorie-debutant-1',
-    title: 'Théorie Débutant 1',
+    title: 'Le Déclic',
+    technicalName: 'Débutant 1',
+    emoji: '💡',
+    slogan: "Aucune notion, aucune pression, juste l'envie de comprendre.",
     niveau: 1,
     shortDescription: 'Pose les tout premiers repères pour aborder la musique sans aucune connaissance préalable.',
     fullDescription: 'Le point de départ absolu pour découvrir la musique. On démystifie le vocabulaire, on apprend à écouter activement, on pose les repères sonores de base (grave/aigu, pulsation, notes) avant d\'aborder la moindre notion technique. Aucune connaissance préalable n\'est nécessaire, pas même savoir ce qu\'est une gamme.',
@@ -70,12 +76,14 @@ export const modules: Module[] = [
   {
     id: 'theorie-debutant-2',
     slug: 'theorie-debutant-2',
-    title: 'Théorie Débutant 2',
+    title: 'Les Repères',
+    technicalName: 'Débutant 2',
+    emoji: '🧭',
+    slogan: "Tu commences à sentir les choses, je te les rends claires.",
     niveau: 2,
-    almostFull: true,
     shortDescription: 'Découvre les bases de la musique de manière décomplexée et pratique.',
     fullDescription: 'Un module pour découvrir les fondamentaux de la musique sans pression. On explore les notes, les intervalles, les accords de base, le tout en jouant, en écoutant et en discutant. Pas de récitation par cœur, juste de la compréhension et du plaisir.',
-    targetAudience: 'Personnes qui ont déjà quelques repères de base (ou ont suivi Théorie Débutant 1) et veulent commencer à explorer la musique concrètement. Aucun prérequis technique nécessaire.',
+    targetAudience: 'Personnes qui ont déjà quelques repères de base (ou ont suivi Débutant 1) et veulent commencer à explorer la musique concrètement. Aucun prérequis technique nécessaire.',
     whatYouDo: [
       'Découvrir les notes et leur organisation',
       'Comprendre les intervalles de manière intuitive',
@@ -107,7 +115,10 @@ export const modules: Module[] = [
   {
     id: 'theorie-intermediaire-1',
     slug: 'theorie-intermediaire-1',
-    title: 'Théorie Intermédiaire 1',
+    title: 'La Structure',
+    technicalName: 'Intermédiaire 1',
+    emoji: '🧱',
+    slogan: "Tu sais jouer, mais sais-tu vraiment pourquoi ça marche ?",
     niveau: 3,
     shortDescription: 'Approfondis ta compréhension musicale et développe ton autonomie.',
     fullDescription: 'Pour celles et ceux qui maîtrisent déjà les bases et veulent aller plus loin. On explore les modes, les fonctions harmoniques, les cadences, les substitutions. Toujours avec une approche pratique et une pédagogie adaptée au groupe.',
@@ -143,7 +154,10 @@ export const modules: Module[] = [
   {
     id: 'theorie-intermediaire-2',
     slug: 'theorie-intermediaire-2',
-    title: 'Théorie Intermédiaire 2',
+    title: "L'Exploration",
+    technicalName: 'Intermédiaire 2',
+    emoji: '🔭',
+    slogan: 'Un sujet, creusé à fond, à ton rythme.',
     niveau: 4,
     shortDescription: 'Creuse un sujet spécifique à chaque cours et explore-le dans tous les sens pour une compréhension approfondie.',
     fullDescription: 'Un module pour celles et ceux qui maîtrisent déjà les concepts d\'Intermédiaire 1 et veulent aller plus loin. À chaque séance, on prend un sujet précis et on le détricote dans tous les sens. Une approche de spécialité : un sujet, une séance, une exploration en profondeur.',

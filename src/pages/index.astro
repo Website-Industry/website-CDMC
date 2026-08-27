@@ -13,7 +13,7 @@ import { upcomingCycle } from '../data/cycles';
 
 <BaseLayout
   title="Apprendre la musique autrement à Toulouse | CDMC"
-  description="Cours de théorie musicale chill, bienveillants et décomplexés à Toulouse, en 4 paliers progressifs (Débutant 1 et 2, Intermédiaire 1 et 2). Pour débutant·es et intermédiaires qui veulent comprendre la musique sans pression."
+  description="Cours de théorie musicale chill, bienveillants et décomplexés à Toulouse, en 4 paliers progressifs — Le Déclic, Les Repères, La Structure, L'Exploration. Pour débutant·es et intermédiaires qui veulent comprendre la musique sans pression."
 >
   <!-- Hero Section -->
   <Section id="hero" className="relative bg-gradient-to-b from-warm-100 dark:from-warm-800 to-warm-50 dark:to-warm-900 min-h-[80vh] flex items-center justify-center">
@@ -47,7 +47,7 @@ import { upcomingCycle } from '../data/cycles';
       Quatre profils que je croise souvent à CDMC. Regarde lequel te ressemble le plus,
       ça t'aidera à savoir par où commencer.
     </p>
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-24">
       {personas.map((persona) => (
         <PersonaCard persona={persona} compact />
       ))}
@@ -63,22 +63,25 @@ import { upcomingCycle } from '../data/cycles';
     <div class="max-w-3xl mx-auto">
       <p class="text-lg text-warm-700 dark:text-warm-200 mb-4">
         CDMC, ce sont <strong>les cours de musique les plus chill de Toulouse</strong>.
-        Un ensemble de cours mensuels dans une ambiance décontractée mais avec une vraie exigence pédagogique.
+        Concrètement : un petit groupe réuni autour d'un apéro et de quelques tapas, un piano à portée de main —
+        on papote, on essaie des trucs, on apprend ensemble. Pas une salle de classe, un vrai moment
+        convivial, avec une vraie exigence pédagogique derrière.
       </p>
       <p class="text-lg text-warm-700 dark:text-warm-200 mb-4">
         J'apprends mieux quand je respire, et toi aussi sûrement. Ici, pas de pression, pas de jugement,
-        juste l'envie de comprendre la musique pour se faire plaisir et progresser.
+        juste l'envie de comprendre la musique pour se faire plaisir et progresser, entouré·e du groupe.
       </p>
       <p class="text-lg text-warm-700 dark:text-warm-200 mb-6">
         L'ADN CDMC : <strong>apprendre la musique autrement</strong>.
-        Je discute, je papote, j'expérimente avec toi, je t'aide à comprendre.
+        Dans cette ambiance d'apéro entre potes, je discute avec toi et le reste du groupe,
+        on essaie des choses au piano, on expérimente ensemble.
         Une pédagogie moderne, ancrée dans la pratique, où le solfège devient un outil
         plutôt qu'une barrière.
       </p>
       <div class="bg-warm-100 dark:bg-warm-800 rounded-lg p-6 border-l-4 border-terracotta-500 dark:border-terracotta-400">
         <p class="text-warm-800 dark:text-warm-100 font-medium italic">
-          "Des cours sans pression, chill, où je papote avec toi et où tu apprends
-          plus efficacement que dans un cadre scolaire."
+          "Des cours sans pression, autour d'un apéro entre potes, où on papote et on apprend
+          ensemble plus efficacement que dans un cadre scolaire."
         </p>
       </div>
     </div>
@@ -91,7 +94,7 @@ import { upcomingCycle } from '../data/cycles';
       Un parcours de théorie musicale en 4 paliers progressifs, du tout premier pas
       à l'exploration approfondie. Choisis le module qui correspond à ton niveau actuel.
     </p>
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-24">
       {modules
         .filter((module) => !module.hidden)
         .sort((a, b) => (a.comingSoon ? 1 : 0) - (b.comingSoon ? 1 : 0))
@@ -119,36 +122,13 @@ import { upcomingCycle } from '../data/cycles';
           </li>
           <li class="flex items-start">
             <span class="text-terracotta-600 mr-2">•</span>
-            <span>Cycle de <strong>{pricingInfo.cycleDuration} mois</strong> ({pricingInfo.cycleMonths})</span>
+            <span>Cycle de <strong>4 ou 5 mois</strong> — <a href="/modules#historique-cycles" class="text-warm-800 dark:text-warm-100 hover:text-terracotta-600 dark:hover:text-terracotta-400 underline">voir le calendrier des cycles</a></span>
           </li>
           <li class="flex items-start">
             <span class="text-terracotta-600 mr-2">•</span>
             <span>Entre <strong>4 et 9 participant·es</strong> par module pour une ambiance intime</span>
           </li>
         </ul>
-      </div>
-
-      <div>
-        <h3 class="text-2xl font-semibold text-warm-800 dark:text-warm-100 mb-4">
-          Organisation mensuelle
-        </h3>
-        <p class="text-warm-700 dark:text-warm-200 mb-4">
-          Les séances ont lieu dans <a href="/modules#organisation-mensuelle" class="text-warm-800 dark:text-warm-100 hover:text-terracotta-600 dark:hover:text-terracotta-400 underline"><strong>la même semaine de chaque mois</strong></a>, un jour dédié par niveau :
-        </p>
-        <div class="bg-warm-100 dark:bg-warm-800 rounded-lg p-6 space-y-4 mb-6">
-          <div>
-            <ul class="space-y-1 text-warm-700 dark:text-warm-200 ml-4">
-              <li>• Lundi : Théorie Débutant 1</li>
-              <li>• Mardi : Théorie Débutant 2</li>
-              <li>• Mercredi : Théorie Intermédiaire 1</li>
-              <li>• Jeudi : Théorie Intermédiaire 2</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="text-center">
-          <CTA href="/modules#dates-recap" text="Voir le planning complet et toutes les dates" variant="secondary" />
-        </div>
       </div>
 
       <div>
@@ -234,7 +214,7 @@ import { upcomingCycle } from '../data/cycles';
                 CDMC 2025
               </span>
               <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-warm-200 dark:bg-warm-700 text-warm-700 dark:text-warm-200 border border-warm-300 dark:border-warm-600 shadow-sm">
-                Théorie Débutant 2
+                Les Repères
               </span>
             </div>
           </div>
@@ -257,7 +237,7 @@ import { upcomingCycle } from '../data/cycles';
                 CDMC 2025
               </span>
               <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-warm-200 dark:bg-warm-700 text-warm-700 dark:text-warm-200 border border-warm-300 dark:border-warm-600 shadow-sm">
-                Théorie Débutant 2
+                Les Repères
               </span>
             </div>
           </div>
@@ -280,7 +260,7 @@ import { upcomingCycle } from '../data/cycles';
                 CDMC 2025
               </span>
               <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-warm-200 dark:bg-warm-700 text-warm-700 dark:text-warm-200 border border-warm-300 dark:border-warm-600 shadow-sm">
-                Théorie Débutant 2
+                Les Repères
               </span>
             </div>
           </div>
@@ -384,8 +364,8 @@ import { upcomingCycle } from '../data/cycles';
           Faut-il avoir des prérequis pour s'inscrire ?
         </summary>
         <p class="text-warm-700 dark:text-warm-200 mt-2">
-          Non ! Théorie Débutant 1 est accessible à 100 % sans aucun prérequis.
-          Théorie Débutant 2, Intermédiaire 1 et Intermédiaire 2 demandent d'avoir suivi
+          Non ! Le Déclic (Débutant 1) est accessible à 100 % sans aucun prérequis.
+          Les Repères (Débutant 2), La Structure (Intermédiaire 1) et L'Exploration (Intermédiaire 2) demandent d'avoir suivi
           (ou maîtrisé l'équivalent de) le niveau précédent. Chaque module précise son niveau requis.
         </p>
       </details>
@@ -423,8 +403,8 @@ import { upcomingCycle } from '../data/cycles';
           Combien de personnes y a-t-il par groupe ?
         </summary>
         <p class="text-warm-700 dark:text-warm-200 mt-2">
-          Entre 4 et 9 participant·es selon le module : 4 à 6 pour Intermédiaire 1 et Intermédiaire 2,
-          4 à 9 pour Débutant 1 et Débutant 2.
+          Entre 4 et 9 participant·es selon le module : 4 à 6 pour La Structure et L'Exploration,
+          4 à 9 pour Le Déclic et Les Repères.
           Cette taille de groupe permet de garder une ambiance intime, de poser toutes tes questions,
           et de bénéficier d'un suivi personnalisé tout en profitant de la dynamique collective.
         </p>
@@ -447,7 +427,7 @@ import { upcomingCycle } from '../data/cycles';
         </summary>
         <p class="text-warm-700 dark:text-warm-200 mt-2">
           Les modules de théorie forment un parcours progressif en 4 étapes
-          (Débutant 1 → Débutant 2 → Intermédiaire 1 → Intermédiaire 2) : tu choisis celui qui
+          (Le Déclic → Les Repères → La Structure → L'Exploration) : tu choisis celui qui
           correspond à ton niveau actuel, plutôt que d'en suivre plusieurs en parallèle.
           Si tu hésites entre deux niveaux, contacte-moi pour qu'on définisse ensemble le bon module pour toi.
         </p>
