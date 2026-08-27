@@ -19,7 +19,7 @@ export const personas: Persona[] = [
   {
     id: 'intuitif',
     slug: 'intuitif',
-    name: "L'Intuitif·ve",
+    name: "Les Intuitifs",
     emoji: '👂',
     slogan: "Je fais ce que je peux au feeling, mais je sais que je pourrais être plus juste, plus carré.",
     facts: [
@@ -37,13 +37,13 @@ export const personas: Persona[] = [
     desireHeadline: "Comprendre ce que tu fais, pour mieux le faire.",
     desireDetail: "Pas juste mettre des mots sur une pratique déjà solide : vraiment monter en niveau, en justesse, en rythme, en contrôle — grâce à la compréhension plutôt qu'au seul feeling.",
     trigger: "J'aimerais comprendre ce que je fais pour progresser, pas juste refaire pareil.",
-    likelyModuleSlugs: ['theorie-debutant-1', 'theorie-debutant-2'],
-    likelyModuleNote: "Le Déclic ou Les Repères, selon les repères que tu as déjà.",
+    likelyModuleSlugs: ['theorie-debutant-1', 'theorie-debutant-2', 'theorie-intermediaire-1'],
+    likelyModuleNote: "Le Déclic, Les Repères ou La Structure, selon les repères que tu as déjà.",
   },
   {
     id: 'diplome-frustre',
     slug: 'diplome-frustre',
-    name: "Le/La Diplômé·e Frustré·e",
+    name: "Les Diplômés Frustrés",
     emoji: '🎼',
     slogan: "Sept ans de conservatoire et je ne saurais pas improviser trois accords.",
     facts: [
@@ -58,9 +58,9 @@ export const personas: Persona[] = [
       "La peur de perdre du temps sur des choses que tu penses \"déjà savoir\"",
       "À l'inverse, la gêne de te retrouver dans un module trop basique pour ton niveau",
     ],
-    desire: "Combler ce vide sans repartir de zéro, sans te sentir humilié·e ni traité·e comme un·e grand·e débutant·e.",
+    desire: "Combler ce vide sans repartir de zéro, sans te sentir gêné ni traité comme un grand débutant.",
     desireHeadline: "Combler ce vide, sans repartir de zéro.",
-    desireDetail: "Sans te sentir humilié·e, ni traité·e comme un·e grand·e débutant·e.",
+    desireDetail: "Sans te sentir gêné, ni traité comme un grand débutant.",
     trigger: "Ce que je veux, c'est enfin comprendre ce que je joue depuis toutes ces années — sans repartir de zéro.",
     likelyModuleSlugs: ['theorie-intermediaire-1', 'theorie-intermediaire-2'],
     likelyModuleNote: "La Structure ou L'Exploration — le quiz permet d'éviter de te caser en débutant à cause d'un vocabulaire qui manque, pas d'un niveau qui manque.",
@@ -68,12 +68,12 @@ export const personas: Persona[] = [
   {
     id: 'curieux-debutant',
     slug: 'curieux-debutant',
-    name: "Le/La Curieux·se Débutant·e",
+    name: "Les Curieux Débutants",
     emoji: '🌱',
     slogan: "Ce serait bien de comprendre un peu la musique avant de mourir.",
     facts: [
       "Aucune pratique musicale sérieuse, ou très occasionnelle",
-      "Tu t'intéresses à la musique en tant qu'auditeur·rice",
+      "Tu t'intéresses à la musique en tant qu'auditeur",
       "Une envie latente, parfois depuis longtemps",
     ],
     contradiction: "tu n'as jamais osé franchir le pas.",
@@ -81,7 +81,7 @@ export const personas: Persona[] = [
       "La peur du jugement",
       "Le syndrome du \"c'est trop tard pour moi\"",
       "Un mauvais souvenir de solfège scolaire : ennui, notation, pression",
-      "L'appréhension de te retrouver mêlé·e à des gens qui ont déjà un niveau",
+      "L'appréhension de te retrouver mêlé à des gens qui ont déjà un niveau",
     ],
     desire: "Un premier pas accessible, dans un cadre où l'erreur est normale, sans enjeu de performance.",
     desireHeadline: "Un premier pas accessible.",
@@ -93,7 +93,7 @@ export const personas: Persona[] = [
   {
     id: 'producteur-autodidacte',
     slug: 'producteur-autodidacte',
-    name: "Le/La Producteur·rice Autodidacte",
+    name: "Les Producteurs Autodidactes",
     emoji: '🎛️',
     slogan: "Je fais de la musique depuis 15 ans sur Ableton, mais je ne saurais pas dire ce qu'est un accord de septième.",
     facts: [
@@ -112,8 +112,8 @@ export const personas: Persona[] = [
     desireHeadline: "Débloquer ta créativité en production.",
     desireDetail: "Comprendre l'harmonie pour composer plus vite, plus consciemment, et oser des choix moins évidents — plutôt que rester sur les mêmes formules qui marchent par hasard.",
     trigger: "Ce que je veux, c'est comprendre pourquoi ça marche, pour sortir enfin des mêmes patterns.",
-    likelyModuleSlugs: ['theorie-debutant-1', 'theorie-intermediaire-1'],
-    likelyModuleNote: "Variable selon ton expérience réelle : ça va du Déclic (si vraiment aucune notion) jusqu'à La Structure (si ton oreille de producteur·rice a déjà développé une bonne intuition harmonique).",
+    likelyModuleSlugs: ['theorie-debutant-2', 'theorie-intermediaire-1', 'theorie-intermediaire-2'],
+    likelyModuleNote: "Variable selon ton expérience réelle : ça va des Repères (pour consolider les bases) jusqu'à L'Exploration (si ton oreille de producteur a déjà développé une bonne intuition harmonique).",
   },
 ];
 
