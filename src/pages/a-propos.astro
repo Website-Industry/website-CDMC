@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Section from '../components/Section.astro';
+import SectionDivider from '../components/SectionDivider.astro';
 import CTA from '../components/CTA.astro';
 ---
 
@@ -14,7 +15,7 @@ import CTA from '../components/CTA.astro';
         À propos
       </h1>
       <p class="text-xl text-warm-700 dark:text-warm-200">
-        Qui je suis, pourquoi CDMC, et ce qui me motive à transmettre 
+        Qui je suis, pourquoi CDMC, et ce qui me pousse à transmettre
         ma passion pour la musique.
       </p>
     </div>
@@ -22,98 +23,102 @@ import CTA from '../components/CTA.astro';
 
   <Section id="presentation" title="Qui je suis">
     <div class="max-w-3xl mx-auto space-y-6">
-      <div class="bg-warm-100 dark:bg-warm-800 rounded-lg p-6 mb-6">
-        <div class="w-32 h-32 bg-warm-300 dark:bg-warm-700 rounded-full mx-auto mb-4 flex items-center justify-center">
-          <span class="text-4xl text-warm-600 dark:text-warm-300">👤</span>
-        </div>
-        <p class="text-center text-warm-700 dark:text-warm-200 text-sm italic">
-          Photo à venir
-        </p>
+      <div class="mb-6">
+        <img
+          src="/images/photos/photo%20profil%20cut.png"
+          alt="Photo de profil"
+          class="w-48 h-48 rounded-full mx-auto object-cover object-top shadow-md"
+          width="192"
+          height="192"
+        />
       </div>
       <p class="text-lg text-warm-700 dark:text-warm-200">
-        CDMC, les cours de musique les plus chill de Toulouse, c'est mon projet de proposer 
-        une alternative aux cours de musique traditionnels. Une approche où la compréhension 
-        prime sur la performance, où le plaisir d'apprendre est au centre, et où chacun·e peut 
-        progresser à son rythme.
+        Je m'appelle Marc. Je fais de la musique depuis plus de vingt ans, en autodidacte
+        complet : pas de conservatoire, pas de diplôme d'État, pas de solfège appris par
+        cœur devant un cahier.
       </p>
       <p class="text-lg text-warm-700 dark:text-warm-200">
-        Mon rapport à la musique ? C'est avant tout une passion, une envie de comprendre, 
-        de créer, de partager. J'ai appris la musique de manière classique, puis j'ai découvert 
-        d'autres façons de l'aborder : la MAO, l'improvisation, l'analyse, l'écoute active.
+        J'ai commencé par la batterie, il y a vingt ans. Le clavier est venu dix ans plus
+        tard, et c'est devenu mon instrument principal. Entre les deux, j'ai touché à
+        beaucoup de choses : composition, production, improvisation. Tout ce que je sais
+        aujourd'hui, je l'ai appris en jouant, en me trompant, en recommençant.
       </p>
       <p class="text-lg text-warm-700 dark:text-warm-200">
-        Et j'ai réalisé qu'apprendre la musique pouvait être différent. 
-        Plus accessible, plus décomplexé, plus humain. C'est comme ça qu'est né CDMC, 
-        les cours de musique les plus chill de Toulouse.
+        Ce parcours en dents de scie, sans filet académique, c'est exactement ce qui m'a
+        donné envie de créer CDMC. Parce que je sais ce que ça fait d'apprendre sans
+        structure, et je sais aussi à quel point un peu de structure, au bon moment,
+        change tout.
+      </p>
+    </div>
+  </Section>
+  <SectionDivider bg="bg-warm-100 dark:bg-warm-800" />
+
+  <Section id="pourquoi-cdmc" title="Pourquoi CDMC" className="bg-warm-50 dark:bg-warm-900">
+    <div class="max-w-3xl mx-auto space-y-6">
+      <p class="text-lg text-warm-700 dark:text-warm-200">
+        J'ai longtemps pensé que la théorie musicale, c'était un mur. Un ensemble de règles
+        à mémoriser avant d'avoir le droit de jouer. Puis j'ai compris que c'était l'inverse :
+        la théorie sert à éclairer ce qu'on ressent déjà quand on joue, pas à le remplacer.
+      </p>
+      <p class="text-lg text-warm-700 dark:text-warm-200">
+        CDMC est né de cette conviction. Ici, tu ne mémorises pas des tableaux d'accords pour
+        un examen. Je pars de ce que tu entends, de ce que tu joues déjà, et je t'aide à
+        mettre des mots dessus pour mieux comprendre et aller plus loin.
       </p>
     </div>
   </Section>
 
-  <Section id="envie-transmettre" title="Mon envie de transmettre" className="bg-warm-50 dark:bg-warm-900">
+  <Section id="pedagogie" title="Ce que la pédagogie représente pour moi">
     <div class="max-w-3xl mx-auto space-y-6">
       <p class="text-lg text-warm-700 dark:text-warm-200">
-        Transmettre, c'est partager ce qui me passionne. Pas pour imposer une méthode, 
-        mais pour donner des clés, ouvrir des portes, permettre à chacun·e de trouver 
-        sa propre voie musicale.
+        Avant de fonder CDMC, j'ai accompagné plus de deux cents apprenants sur plusieurs
+        années, dans un tout autre domaine que la musique. Ce que j'en ai gardé, c'est une
+        conviction simple : on progresse quand on ose poser des questions, se tromper,
+        recommencer, sans jugement.
       </p>
       <p class="text-lg text-warm-700 dark:text-warm-200">
-        J'ai vu trop de personnes qui voulaient apprendre la musique mais qui se sont découragées 
-        face à des méthodes rigides, à la pression, au jugement. J'ai aussi vu des personnes 
-        qui progressaient mieux dans un cadre bienveillant, où on peut poser des questions, 
-        expérimenter, se tromper.
+        J'ai aussi passé plusieurs années à concevoir et animer des formats d'apprentissage
+        collectif, à Lyon, dans un cadre associatif. Cette expérience m'a appris à construire
+        des sessions vivantes, où les gens repartent avec des choses concrètes plutôt qu'un
+        cours théorique subi.
       </p>
       <p class="text-lg text-warm-700 dark:text-warm-200">
-        Mon envie, c'est de créer ce cadre. Un espace où on apprend la musique autrement, 
-        avec plaisir, avec compréhension, avec respect.
+        CDMC, c'est la synthèse de tout ça : mon expérience de musicien autodidacte, et mon
+        expérience de pédagogue, mises au service d'une seule idée, rendre la théorie
+        musicale vivante et accessible.
       </p>
     </div>
   </Section>
+  <SectionDivider bg="bg-warm-100 dark:bg-warm-800" />
 
-  <Section id="alternative" title="Proposer une alternative">
+  <Section id="alternative" title="Une alternative, pas une compétition" className="bg-warm-50 dark:bg-warm-900">
     <div class="max-w-3xl mx-auto space-y-6">
       <p class="text-lg text-warm-700 dark:text-warm-200">
-        Les cours de musique traditionnels, c'est bien. Mais ce n'est pas pour tout le monde. 
-        Certain·es ont besoin d'un cadre plus souple, plus humain, plus adapté à leur rythme.
+        Les conservatoires et écoles de musique traditionnelles font un travail précieux.
+        CDMC n'est pas là pour les remplacer, mais pour exister à côté, pour celles et ceux
+        qui ont besoin d'un autre chemin.
       </p>
       <p class="text-lg text-warm-700 dark:text-warm-200">
-        CDMC, c'est cette alternative. Un espace où :
+        Chez CDMC :
       </p>
       <ul class="space-y-3 ml-4">
         <li class="flex items-start">
           <span class="text-terracotta-600 dark:text-terracotta-400 mr-3 mt-1">•</span>
-          <span class="text-warm-700 dark:text-warm-200 text-lg">On apprend sans pression, dans une ambiance chill</span>
+          <span class="text-warm-700 dark:text-warm-200 text-lg">Tu apprends sans pression, dans une ambiance chill</span>
         </li>
         <li class="flex items-start">
           <span class="text-terracotta-600 dark:text-terracotta-400 mr-3 mt-1">•</span>
-          <span class="text-warm-700 dark:text-warm-200 text-lg">On comprend plutôt que de réciter par cœur</span>
+          <span class="text-warm-700 dark:text-warm-200 text-lg">Tu comprends plutôt que de réciter par cœur</span>
         </li>
         <li class="flex items-start">
           <span class="text-terracotta-600 dark:text-terracotta-400 mr-3 mt-1">•</span>
-          <span class="text-warm-700 dark:text-warm-200 text-lg">On discute, on papote, on expérimente</span>
+          <span class="text-warm-700 dark:text-warm-200 text-lg">On discute, on expérimente, on se trompe et on avance ensemble</span>
         </li>
         <li class="flex items-start">
           <span class="text-terracotta-600 dark:text-terracotta-400 mr-3 mt-1">•</span>
-          <span class="text-warm-700 dark:text-warm-200 text-lg">On utilise des outils modernes et visuels pour rendre la théorie concrète</span>
-        </li>
-        <li class="flex items-start">
-          <span class="text-terracotta-600 dark:text-terracotta-400 mr-3 mt-1">•</span>
-          <span class="text-warm-700 dark:text-warm-200 text-lg">On respecte le rythme de chacun·e</span>
+          <span class="text-warm-700 dark:text-warm-200 text-lg">Je respecte le rythme et le parcours de chacun·e</span>
         </li>
       </ul>
-    </div>
-  </Section>
-
-  <Section id="autres-activites" title="Autres activités" className="bg-warm-50 dark:bg-warm-900">
-    <div class="max-w-3xl mx-auto">
-      <p class="text-lg text-warm-700 dark:text-warm-200 mb-4">
-        En dehors de CDMC, je continue d'explorer la musique sous différents angles : 
-        la MAO, la composition, l'analyse, l'écoute. Ces explorations nourrissent ma pédagogie 
-        et me permettent de proposer des contenus variés et modernes.
-      </p>
-      <p class="text-lg text-warm-700 dark:text-warm-200">
-        La musique, c'est un vaste terrain de jeu. CDMC, c'est un espace pour le découvrir 
-        ensemble, avec plaisir et bienveillance.
-      </p>
     </div>
   </Section>
 
@@ -123,11 +128,10 @@ import CTA from '../components/CTA.astro';
         Envie d'en savoir plus ?
       </h2>
       <p class="text-lg text-warm-700 dark:text-warm-200 mb-8">
-        N'hésite pas à me contacter si tu as des questions sur CDMC, 
-        sur mon approche, ou si tu veux simplement discuter.
+        N'hésite pas à me contacter si tu as des questions sur CDMC,
+        sur mon parcours, ou si tu veux simplement discuter musique.
       </p>
       <CTA href="/contact#contact-form" text="Me contacter" />
     </div>
   </Section>
 </BaseLayout>
-
