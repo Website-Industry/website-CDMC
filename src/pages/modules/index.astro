@@ -5,12 +5,12 @@ import ModuleCard from '../../components/ModuleCard.astro';
 import CTA from '../../components/CTA.astro';
 import { modules } from '../../data/modules';
 import { pricingInfo } from '../../data/pricing';
+import { cycles } from '../../data/cycles';
 
 // Fonction pour déterminer si une date est passée
 function isDatePast(dateStr: string): boolean {
   const now = new Date();
-  const currentYear = now.getFullYear();
-  
+
   const monthNames: Record<string, number> = {
     'janvier': 0,
     'février': 1,
@@ -35,8 +35,8 @@ function isDatePast(dateStr: string): boolean {
   
   if (month === undefined) return false;
   
-  // On assume que les dates sont en 2026 (année du cycle)
-  const date = new Date(2026, month, day);
+  // On assume que les dates sont dans l'année du cycle actif
+  const date = new Date(pricingInfo.cycleYear, month, day);
   return date < now;
 }
 
@@ -142,7 +142,7 @@ allDates.sort((a, b) => {
             </li>
             <li class="flex items-start">
               <span class="text-terracotta-600 mr-2">•</span>
-              <span>Cycle de <strong>5 mois</strong> (janvier à mai 2026)</span>
+              <span>Cycle de <strong>{pricingInfo.cycleDuration} mois</strong> ({pricingInfo.cycleMonths})</span>
             </li>
             <li class="flex items-start">
               <span class="text-terracotta-600 mr-2">•</span>
@@ -156,8 +156,8 @@ allDates.sort((a, b) => {
             Rejoindre le groupe
           </h3>
           <p class="text-warm-700 dark:text-warm-200">
-            Un groupe est constitué dès le début du cycle (janvier à mai 2026), et une fois lancé·e, 
-            c'est bien de rester sur la suite pour une progression continue. 
+            Un groupe est constitué dès le début du cycle ({pricingInfo.cycleMonths}), et une fois lancé·e,
+            c'est bien de rester sur la suite pour une progression continue.
             <strong>Tu peux aussi rejoindre en cours de route sans souci</strong> – on s'adapte à ta situation 
             et on te remet à niveau si besoin. Chaque séance est importante dans le parcours d'apprentissage.
           </p>
@@ -198,7 +198,7 @@ allDates.sort((a, b) => {
     <div class="max-w-4xl mx-auto space-y-6">
       <div>
         <p class="text-lg text-warm-700 dark:text-warm-200 mb-6">
-          Voici le planning complet de toutes les séances pour le cycle de janvier à mai 2026. 
+          Voici le planning complet de toutes les séances pour le cycle de {pricingInfo.cycleMonths}.
           Les dates sont organisées chronologiquement pour te donner une vue d'ensemble.
         </p>
 
@@ -261,7 +261,7 @@ allDates.sort((a, b) => {
                     <td class="border border-warm-300 dark:border-warm-600 px-4 py-3">
                       <div class="flex items-center gap-2">
                         <span class={`font-medium ${isPast ? 'text-warm-500 dark:text-warm-400' : 'text-warm-700 dark:text-warm-200'}`}>
-                          {item.date} 2026
+                          {item.date} {pricingInfo.cycleYear}
                         </span>
                         {isPast && (
                           <span class="px-2 py-0.5 text-xs font-medium bg-warm-200 dark:bg-warm-700 text-warm-600 dark:text-warm-300 rounded">
@@ -282,11 +282,60 @@ allDates.sort((a, b) => {
             📅 Note importante
           </p>
           <p class="text-warm-700 dark:text-warm-200 text-sm">
-            Toutes les séances durent <strong>2h30</strong>. Les dates peuvent être ajustées en cas de nécessité, 
-            mais le planning général reste stable sur les deux dernières semaines de chaque mois. 
+            Toutes les séances durent <strong>2h30</strong>. Les dates peuvent être ajustées en cas de nécessité,
+            mais le planning général reste stable sur la même semaine de chaque mois.
             Si tu as des questions sur une date spécifique, n'hésite pas à me contacter.
           </p>
         </div>
+      </div>
+    </div>
+  </Section>
+
+  <!-- Historique des cycles -->
+  <Section id="historique-cycles" title="Nos cycles">
+    <div class="max-w-3xl mx-auto">
+      <p class="text-lg text-warm-700 dark:text-warm-200 mb-6">
+        CDMC fonctionne par cycles successifs. Voici l'historique et les prochaines échéances.
+      </p>
+      <div class="overflow-x-auto">
+        <table class="w-full border-collapse bg-white dark:bg-warm-800 rounded-lg shadow-md">
+          <thead>
+            <tr class="bg-warm-200 dark:bg-warm-700">
+              <th class="border border-warm-300 dark:border-warm-600 px-4 py-3 text-left font-semibold text-warm-800 dark:text-warm-100">
+                Cycle
+              </th>
+              <th class="border border-warm-300 dark:border-warm-600 px-4 py-3 text-left font-semibold text-warm-800 dark:text-warm-100">
+                Période
+              </th>
+              <th class="border border-warm-300 dark:border-warm-600 px-4 py-3 text-left font-semibold text-warm-800 dark:text-warm-100">
+                Statut
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {cycles.map((cycle, index) => {
+              const statusLabel = cycle.status === 'past' ? 'Terminé' : cycle.status === 'active' ? 'En cours' : 'À venir';
+              const statusClass = cycle.status === 'active'
+                ? 'bg-terracotta-100 dark:bg-terracotta-900 text-terracotta-800 dark:text-terracotta-200'
+                : 'bg-warm-200 dark:bg-warm-700 text-warm-700 dark:text-warm-200';
+              return (
+                <tr class={index % 2 === 0 ? 'bg-white dark:bg-warm-800' : 'bg-warm-50 dark:bg-warm-700'}>
+                  <td class="border border-warm-300 dark:border-warm-600 px-4 py-3 text-warm-800 dark:text-warm-100 font-medium">
+                    {cycle.label}
+                  </td>
+                  <td class="border border-warm-300 dark:border-warm-600 px-4 py-3 text-warm-700 dark:text-warm-200">
+                    {cycle.period}
+                  </td>
+                  <td class="border border-warm-300 dark:border-warm-600 px-4 py-3">
+                    <span class={`px-2 py-1 text-xs font-medium rounded ${statusClass}`}>
+                      {statusLabel}
+                    </span>
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
       </div>
     </div>
   </Section>

@@ -1,6 +1,18 @@
+import { activeCycle } from './cycles';
+
+export const pricingInfo = {
+  cycleDuration: activeCycle.months.length,
+  cycleMonths: activeCycle.period,
+  cycleYear: activeCycle.year,
+  commitment: 'Rejoindre le groupe',
+  sessionDuration: '2h30',
+  capacity: '4 à 9 participant·es par module',
+  location: 'Dans un grand salon aménagé, à Toulouse',
+};
+
 export const price = {
-  cyclePrice: 125, // 25€/mois × 5 mois
   monthlyPrice: 25,
+  cyclePrice: 25 * pricingInfo.cycleDuration,
 };
 
 export interface PaymentOption {
@@ -22,7 +34,7 @@ export const paymentOptions: PaymentOption[] = [
   {
     id: 'two',
     label: 'Paiement en deux fois',
-    description: '50% en janvier, 50% en mars',
+    description: '50% à l\'inscription, 50% à mi-cycle',
     installments: 2,
     getAmount: (total) => {
       const half = Math.round(total / 2);
@@ -32,7 +44,7 @@ export const paymentOptions: PaymentOption[] = [
   {
     id: 'three',
     label: 'Paiement en trois fois',
-    description: '33% en janvier, 33% en mars, 34% en mai',
+    description: '1/3 à l\'inscription, 1/3 à mi-cycle, 1/3 en fin de cycle',
     installments: 3,
     getAmount: (total) => {
       const third = Math.round(total / 3);
@@ -40,13 +52,3 @@ export const paymentOptions: PaymentOption[] = [
     },
   },
 ];
-
-export const pricingInfo = {
-  cycleDuration: 5,
-  cycleMonths: 'janvier à mai',
-  commitment: 'Rejoindre le groupe',
-  sessionDuration: '2h30',
-  capacity: '4 à 9 participant·es par module',
-  location: 'Dans un grand salon aménagé, à Toulouse',
-};
-

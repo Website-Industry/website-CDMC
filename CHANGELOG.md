@@ -5,6 +5,19 @@ Tous les changements notables de ce projet seront documentés dans ce fichier.
 Le format est basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.0.0/),
 et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.7.0] - 2026-07-21
+
+### Added
+- Registre des cycles (`src/data/cycles.ts`) : historique Automne-Hiver 2025 et Printemps-Été 2026 (terminés), Automne-Hiver 2026 (actif), Printemps-Été 2027 (à venir)
+- Tableau "Nos cycles" sur la page `/modules`, affichant l'historique et le statut de chaque cycle
+- Mention du prochain cycle dans la FAQ "Que se passe-t-il après le cycle ?"
+
+### Changed
+- Activation du cycle Automne-Hiver 2026 (septembre à décembre) : dates de séances mises à jour pour les 4 modules de théorie actifs (et les modules masqués, par cohérence)
+- Tarif recalculé automatiquement à partir du cycle actif (25€/mois × nombre de mois du cycle, soit 100€ pour ce cycle de 4 mois) au lieu d'un montant fixe
+- Généralisation du texte des modalités de paiement (formulations relatives "à l'inscription"/"à mi-cycle" au lieu de mois calendaires codés en dur)
+- Toutes les pages lisent désormais l'année et la durée du cycle depuis les données plutôt que des valeurs "2026"/"janvier à mai"/"5 mois" codées en dur, pour simplifier les futures bascules de cycle
+
 ## [0.6.0] - 2026-07-20
 
 ### Added

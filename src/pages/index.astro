@@ -4,7 +4,8 @@ import Section from '../components/Section.astro';
 import ModuleCard from '../components/ModuleCard.astro';
 import CTA from '../components/CTA.astro';
 import { modules } from '../data/modules';
-import { price, paymentOptions } from '../data/pricing';
+import { price, pricingInfo, paymentOptions } from '../data/pricing';
+import { upcomingCycle } from '../data/cycles';
 ---
 
 <BaseLayout
@@ -86,7 +87,7 @@ import { price, paymentOptions } from '../data/pricing';
           </li>
           <li class="flex items-start">
             <span class="text-terracotta-600 mr-2">•</span>
-            <span>Cycle de <strong>5 mois</strong> (janvier à mai 2026)</span>
+            <span>Cycle de <strong>{pricingInfo.cycleDuration} mois</strong> ({pricingInfo.cycleMonths})</span>
           </li>
           <li class="flex items-start">
             <span class="text-terracotta-600 mr-2">•</span>
@@ -268,7 +269,7 @@ import { price, paymentOptions } from '../data/pricing';
           {price.monthlyPrice} €<span class="text-lg font-normal text-warm-600 dark:text-warm-400">/mois</span>
         </p>
         <p class="text-warm-600 dark:text-warm-300 text-sm">
-          soit {price.cyclePrice} € pour le cycle complet (5 mois)
+          soit {price.cyclePrice} € pour le cycle complet ({pricingInfo.cycleDuration} mois)
         </p>
       </div>
 
@@ -307,9 +308,9 @@ import { price, paymentOptions } from '../data/pricing';
           <strong>Rejoindre le groupe</strong>
         </p>
         <p class="text-warm-700 dark:text-warm-200 text-sm mb-3">
-          Un groupe est constitué dès le début du cycle (janvier à mai 2026), et une fois lancé·e, 
-          c'est bien de rester sur la suite pour une progression continue. 
-          <strong>Tu peux aussi rejoindre en cours de route sans souci</strong> – on s'adapte à ta situation 
+          Un groupe est constitué dès le début du cycle ({pricingInfo.cycleMonths}), et une fois lancé·e,
+          c'est bien de rester sur la suite pour une progression continue.
+          <strong>Tu peux aussi rejoindre en cours de route sans souci</strong> – on s'adapte à ta situation
           et on te remet à niveau si besoin.
         </p>
         <p class="text-warm-700 dark:text-warm-200 text-sm">
@@ -439,12 +440,13 @@ import { price, paymentOptions } from '../data/pricing';
       </details>
       <details class="bg-warm-100 dark:bg-warm-800 rounded-lg p-6">
         <summary class="font-semibold text-warm-800 dark:text-warm-100 cursor-pointer mb-2">
-          Que se passe-t-il après les 5 mois ?
+          Que se passe-t-il après le cycle ?
         </summary>
         <p class="text-warm-700 dark:text-warm-200 mt-2">
-          Après le cycle de 5 mois (janvier à mai), on peut discuter ensemble de la suite. 
-          Si tu veux continuer, on peut envisager un nouveau cycle ou adapter selon tes besoins. 
-          L'objectif, c'est que tu repartes avec des outils concrets pour continuer ta pratique musicale, 
+          Après le cycle de {pricingInfo.cycleDuration} mois ({pricingInfo.cycleMonths}), le cycle suivant
+          {upcomingCycle && ` (${upcomingCycle.label}, ${upcomingCycle.period})`} est déjà prévu.
+          Si tu veux continuer, tu pourras t'y inscrire pour poursuivre ta progression.
+          L'objectif, c'est que tu repartes avec des outils concrets pour continuer ta pratique musicale,
           que ce soit seul·e ou en groupe.
         </p>
       </details>
