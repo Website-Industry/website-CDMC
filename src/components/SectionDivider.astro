@@ -1,0 +1,14 @@
+---
+interface Props {
+  bg?: string;
+}
+
+const { bg = 'bg-warm-50 dark:bg-warm-900' } = Astro.props;
+---
+
+<div class={`relative h-8 flex items-center justify-center ${bg}`} aria-hidden="true">
+  <div class="absolute inset-x-0 top-1/2 h-px bg-terracotta-300 dark:bg-terracotta-700"></div>
+  <span class={`relative px-4 text-terracotta-400 dark:text-terracotta-500 text-xl ${bg}`}>
+    ♯
+  </span>
+</div>
