@@ -8,10 +8,11 @@ export const POST: APIRoute = async ({ request }) => {
   try {
     // Récupérer les données selon le Content-Type
     const contentType = request.headers.get('content-type') || '';
-    
+
     let name: string | undefined;
     let email: string | undefined;
     let message: string | undefined;
+    let modules: string[] = [];
 
     // Parser selon le Content-Type (on ne peut lire le body qu'une seule fois)
     if (contentType.includes('application/json')) {
@@ -19,11 +20,13 @@ export const POST: APIRoute = async ({ request }) => {
       name = body.name;
       email = body.email;
       message = body.message;
+      modules = Array.isArray(body.modules) ? body.modules : [];
     } else if (contentType.includes('multipart/form-data') || contentType.includes('application/x-www-form-urlencoded')) {
       const formData = await request.formData();
       name = formData.get('name')?.toString();
       email = formData.get('email')?.toString();
       message = formData.get('message')?.toString();
+      modules = formData.getAll('modules') as string[];
     } else {
       // Si le Content-Type n'est pas défini ou inconnu, essayer JSON par défaut
       try {
@@ -31,6 +34,7 @@ export const POST: APIRoute = async ({ request }) => {
         name = body.name;
         email = body.email;
         message = body.message;
+        modules = Array.isArray(body.modules) ? body.modules : [];
       } catch (error) {
         console.error('Failed to parse request:', error);
         return new Response(
@@ -51,7 +55,7 @@ export const POST: APIRoute = async ({ request }) => {
       return new Response(
         JSON.stringify({
           success: false,
-          error: 'Tous les champs sont requis.',
+          error: 'Le nom, l\'email et le message sont requis.',
         }),
         {
           status: 400,
@@ -80,7 +84,7 @@ export const POST: APIRoute = async ({ request }) => {
       name,
       email,
       message,
-      type: 'contact',
+      modules,
     });
 
     return new Response(
@@ -107,4 +111,3 @@ export const POST: APIRoute = async ({ request }) => {
     );
   }
 };
-

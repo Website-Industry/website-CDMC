@@ -1,13 +1,11 @@
 ---
 interface Props {
-  type: 'contact' | 'inscription';
   preselectedModule?: string;
 }
 
-const { type, preselectedModule } = Astro.props;
-const isInscription = type === 'inscription';
+const { preselectedModule } = Astro.props;
 
-// Formulaires activés avec intégration Notion
+// Formulaire activé avec intégration Notion
 const FORM_DISABLED = false;
 ---
 
@@ -28,14 +26,14 @@ const FORM_DISABLED = false;
 {FORM_DISABLED && (
   <div class="mb-6 p-6 bg-warm-100 dark:bg-warm-800 border-l-4 border-terracotta-500 dark:border-terracotta-400 rounded-lg">
     <h3 class="text-lg font-semibold text-warm-800 dark:text-warm-100 mb-2">
-      ⏳ Formulaires temporairement indisponibles
+      ⏳ Formulaire temporairement indisponible
     </h3>
     <p class="text-warm-700 dark:text-warm-200 mb-2">
-      Les formulaires sont actuellement en cours de configuration. 
-      Ils seront bientôt disponibles pour recevoir tes messages et demandes d'informations.
+      Le formulaire est actuellement en cours de configuration.
+      Il sera bientôt disponible pour recevoir tes messages.
     </p>
     <p class="text-warm-700 dark:text-warm-200 text-sm">
-      En attendant, tu peux toujours consulter toutes les informations sur les modules 
+      En attendant, tu peux toujours consulter toutes les informations sur les modules
       et la pédagogie CDMC. Merci de ta compréhension !
     </p>
   </div>
@@ -45,18 +43,18 @@ const FORM_DISABLED = false;
   method="POST"
   action="#"
   class={`space-y-6 ${FORM_DISABLED ? 'opacity-50 pointer-events-none' : ''}`}
-  data-form-type={type}
-  aria-label={isInscription ? 'Formulaire de demande d\'informations' : 'Formulaire de contact'}
+  data-contact-form
+  aria-label="Formulaire de contact"
   aria-disabled={FORM_DISABLED}
 >
   <div>
-    <label for={`${type}-name`} class="block text-warm-800 dark:text-warm-100 font-medium mb-2">
+    <label for="contact-name" class="block text-warm-800 dark:text-warm-100 font-medium mb-2">
       Nom <span class="text-terracotta-600 dark:text-terracotta-400" aria-hidden="true">*</span>
       <span class="sr-only"> (requis)</span>
     </label>
     <input
       type="text"
-      id={`${type}-name`}
+      id="contact-name"
       name="name"
       autocomplete="name"
       required
@@ -67,13 +65,13 @@ const FORM_DISABLED = false;
   </div>
 
   <div>
-    <label for={`${type}-email`} class="block text-warm-800 dark:text-warm-100 font-medium mb-2">
+    <label for="contact-email" class="block text-warm-800 dark:text-warm-100 font-medium mb-2">
       Email <span class="text-terracotta-600 dark:text-terracotta-400" aria-hidden="true">*</span>
       <span class="sr-only"> (requis)</span>
     </label>
     <input
       type="email"
-      id={`${type}-email`}
+      id="contact-email"
       name="email"
       autocomplete="email"
       required
@@ -83,199 +81,156 @@ const FORM_DISABLED = false;
     />
   </div>
 
-  {isInscription ? (
-    <>
-      <div>
-        <fieldset>
-          <legend class="block text-warm-800 dark:text-warm-100 font-medium mb-2">
-            Modules souhaités <span class="text-terracotta-600 dark:text-terracotta-400" aria-hidden="true">*</span>
-            <span class="sr-only"> (requis)</span>
-          </legend>
-          <div class="space-y-2">
-            <label class="flex items-center py-1.5">
-              <input
-                type="checkbox"
-                name="modules"
-                value="theorie-debutant-1"
-                disabled={FORM_DISABLED}
-                class="mr-2 w-4 h-4 text-terracotta-600 dark:text-terracotta-400 focus:ring-terracotta-500 disabled:cursor-not-allowed"
-                {...(preselectedModule === 'theorie-debutant-1' ? { checked: true } : {})}
-              />
-              <span class="text-warm-700 dark:text-warm-200">Le Déclic (Débutant 1)</span>
-            </label>
-            <label class="flex items-center py-1.5">
-              <input
-                type="checkbox"
-                name="modules"
-                value="theorie-debutant-2"
-                disabled={FORM_DISABLED}
-                class="mr-2 w-4 h-4 text-terracotta-600 dark:text-terracotta-400 focus:ring-terracotta-500 disabled:cursor-not-allowed"
-                {...(preselectedModule === 'theorie-debutant-2' ? { checked: true } : {})}
-              />
-              <span class="text-warm-700 dark:text-warm-200">Les Repères (Débutant 2)</span>
-            </label>
-            <label class="flex items-center py-1.5">
-              <input
-                type="checkbox"
-                name="modules"
-                value="theorie-intermediaire-1"
-                disabled={FORM_DISABLED}
-                class="mr-2 w-4 h-4 text-terracotta-600 dark:text-terracotta-400 focus:ring-terracotta-500 disabled:cursor-not-allowed"
-                {...(preselectedModule === 'theorie-intermediaire-1' ? { checked: true } : {})}
-              />
-              <span class="text-warm-700 dark:text-warm-200">La Structure (Intermédiaire 1)</span>
-            </label>
-            <label class="flex items-center py-1.5">
-              <input
-                type="checkbox"
-                name="modules"
-                value="theorie-intermediaire-2"
-                disabled={FORM_DISABLED}
-                class="mr-2 w-4 h-4 text-terracotta-600 dark:text-terracotta-400 focus:ring-terracotta-500 disabled:cursor-not-allowed"
-                {...(preselectedModule === 'theorie-intermediaire-2' ? { checked: true } : {})}
-              />
-              <span class="text-warm-700 dark:text-warm-200">L'Exploration (Intermédiaire 2)</span>
-            </label>
-          </div>
-        </fieldset>
-      </div>
-
-      <div>
-        <label for={`${type}-comment`} class="block text-warm-800 dark:text-warm-100 font-medium mb-2">
-          Commentaire (optionnel)
+  <div>
+    <fieldset>
+      <legend class="block text-warm-800 dark:text-warm-100 font-medium mb-2">
+        Modules qui t'intéressent (optionnel)
+      </legend>
+      <div class="space-y-2">
+        <label class="flex items-center py-1.5">
+          <input
+            type="checkbox"
+            name="modules"
+            value="theorie-debutant-1"
+            disabled={FORM_DISABLED}
+            class="mr-2 w-4 h-4 text-terracotta-600 dark:text-terracotta-400 focus:ring-terracotta-500 disabled:cursor-not-allowed"
+            {...(preselectedModule === 'theorie-debutant-1' ? { checked: true } : {})}
+          />
+          <span class="text-warm-700 dark:text-warm-200">Le Déclic (Débutant 1)</span>
         </label>
-        <textarea
-          id={`${type}-comment`}
-          name="comment"
-          rows="4"
-          disabled={FORM_DISABLED}
-          class="w-full px-4 py-2 border border-warm-300 dark:border-warm-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-terracotta-500 focus:border-transparent text-warm-900 dark:text-warm-100 bg-white dark:bg-warm-800 disabled:bg-warm-200 dark:disabled:bg-warm-700 disabled:cursor-not-allowed"
-        ></textarea>
+        <label class="flex items-center py-1.5">
+          <input
+            type="checkbox"
+            name="modules"
+            value="theorie-debutant-2"
+            disabled={FORM_DISABLED}
+            class="mr-2 w-4 h-4 text-terracotta-600 dark:text-terracotta-400 focus:ring-terracotta-500 disabled:cursor-not-allowed"
+            {...(preselectedModule === 'theorie-debutant-2' ? { checked: true } : {})}
+          />
+          <span class="text-warm-700 dark:text-warm-200">Les Repères (Débutant 2)</span>
+        </label>
+        <label class="flex items-center py-1.5">
+          <input
+            type="checkbox"
+            name="modules"
+            value="theorie-intermediaire-1"
+            disabled={FORM_DISABLED}
+            class="mr-2 w-4 h-4 text-terracotta-600 dark:text-terracotta-400 focus:ring-terracotta-500 disabled:cursor-not-allowed"
+            {...(preselectedModule === 'theorie-intermediaire-1' ? { checked: true } : {})}
+          />
+          <span class="text-warm-700 dark:text-warm-200">La Structure (Intermédiaire 1)</span>
+        </label>
+        <label class="flex items-center py-1.5">
+          <input
+            type="checkbox"
+            name="modules"
+            value="theorie-intermediaire-2"
+            disabled={FORM_DISABLED}
+            class="mr-2 w-4 h-4 text-terracotta-600 dark:text-terracotta-400 focus:ring-terracotta-500 disabled:cursor-not-allowed"
+            {...(preselectedModule === 'theorie-intermediaire-2' ? { checked: true } : {})}
+          />
+          <span class="text-warm-700 dark:text-warm-200">L'Exploration (Intermédiaire 2)</span>
+        </label>
       </div>
-    </>
-  ) : (
-    <div>
-      <label for={`${type}-message`} class="block text-warm-800 dark:text-warm-100 font-medium mb-2">
-        Message <span class="text-terracotta-600 dark:text-terracotta-400" aria-hidden="true">*</span>
-        <span class="sr-only"> (requis)</span>
-      </label>
-      <textarea
-        id={`${type}-message`}
-        name="message"
-        required
-        aria-required="true"
-        rows="6"
-        disabled={FORM_DISABLED}
-        class="w-full px-4 py-2 border border-warm-300 dark:border-warm-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-terracotta-500 focus:border-transparent text-warm-900 dark:text-warm-100 bg-white dark:bg-warm-800 disabled:bg-warm-200 dark:disabled:bg-warm-700 disabled:cursor-not-allowed"
-      ></textarea>
-    </div>
-  )}
+    </fieldset>
+  </div>
 
-  <div id={`${type}-message`} role="alert" aria-live="polite" class="hidden mb-4"></div>
+  <div>
+    <label for="contact-message" class="block text-warm-800 dark:text-warm-100 font-medium mb-2">
+      Message <span class="text-terracotta-600 dark:text-terracotta-400" aria-hidden="true">*</span>
+      <span class="sr-only"> (requis)</span>
+    </label>
+    <textarea
+      id="contact-message"
+      name="message"
+      required
+      aria-required="true"
+      rows="6"
+      disabled={FORM_DISABLED}
+      class="w-full px-4 py-2 border border-warm-300 dark:border-warm-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-terracotta-500 focus:border-transparent text-warm-900 dark:text-warm-100 bg-white dark:bg-warm-800 disabled:bg-warm-200 dark:disabled:bg-warm-700 disabled:cursor-not-allowed"
+    ></textarea>
+  </div>
+
+  <div id="contact-form-status" role="alert" aria-live="polite" class="hidden mb-4"></div>
 
   <button
     type="submit"
-    id={`${type}-submit`}
+    id="contact-form-submit"
     disabled={FORM_DISABLED}
     class="w-full md:w-auto px-6 py-3 bg-terracotta-600 dark:bg-terracotta-500 text-white rounded-lg font-semibold hover:bg-terracotta-700 dark:hover:bg-terracotta-600 focus:outline-none focus:ring-2 focus:ring-terracotta-500 focus:ring-offset-2 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
   >
-    <span id={`${type}-submit-text`}>
-      {isInscription ? 'Envoyer ma demande d\'informations' : 'Envoyer le message'}
-    </span>
-    <span id={`${type}-submit-loading`} class="hidden">Envoi en cours...</span>
+    <span id="contact-form-submit-text">Envoyer le message</span>
+    <span id="contact-form-submit-loading" class="hidden">Envoi en cours...</span>
   </button>
 </form>
 
-      <script define:vars={{ formType: type, formDisabled: FORM_DISABLED }}>
-        // Fonction pour initialiser le formulaire
-        function initForm() {
-          const form = document.querySelector(`form[data-form-type="${formType}"]`);
-          const messageDiv = document.getElementById(`${formType}-message`);
-          const submitButton = document.getElementById(`${formType}-submit`);
-          const submitText = document.getElementById(`${formType}-submit-text`);
-          const submitLoading = document.getElementById(`${formType}-submit-loading`);
+<script define:vars={{ formDisabled: FORM_DISABLED }}>
+  function initForm() {
+    const form = document.querySelector('form[data-contact-form]');
+    const statusDiv = document.getElementById('contact-form-status');
+    const submitButton = document.getElementById('contact-form-submit');
+    const submitText = document.getElementById('contact-form-submit-text');
+    const submitLoading = document.getElementById('contact-form-submit-loading');
 
-          if (form && messageDiv && submitButton && submitText && submitLoading && !formDisabled) {
-            form.addEventListener('submit', async (e) => {
-              e.preventDefault();
+    if (form && statusDiv && submitButton && submitText && submitLoading && !formDisabled) {
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
 
-              // Réinitialiser les messages
-              messageDiv.classList.add('hidden');
-              messageDiv.className = 'hidden mb-4';
-              submitButton.disabled = true;
-              submitText.classList.add('hidden');
-              submitLoading.classList.remove('hidden');
+        // Réinitialiser les messages
+        statusDiv.className = 'hidden mb-4';
+        submitButton.disabled = true;
+        submitText.classList.add('hidden');
+        submitLoading.classList.remove('hidden');
 
-              // Convertir le FormData en objet JSON
-              const formData = new FormData(form);
-              const requestData = {};
-              for (const [key, value] of formData.entries()) {
-                if (key === 'modules') {
-                  // Pour les modules (checkboxes), créer un tableau
-                  if (!requestData[key]) {
-                    requestData[key] = [];
-                  }
-                  requestData[key].push(value);
-                } else {
-                  requestData[key] = value;
-                }
-              }
-              
-              const apiEndpoint = formType === 'inscription' ? '/api/inscription' : '/api/contact';
-
-              try {
-                const response = await fetch(apiEndpoint, {
-                  method: 'POST',
-                  headers: {
-                    'Content-Type': 'application/json',
-                  },
-                  body: JSON.stringify(requestData),
-                });
-
-                const responseData = await response.json();
-
-                if (responseData.success) {
-                  // Succès
-                  messageDiv.className = 'mb-4 p-4 bg-green-100 border border-green-400 text-green-800 rounded-lg';
-                  messageDiv.textContent = responseData.message || 'Message envoyé avec succès !';
-                  messageDiv.classList.remove('hidden');
-                  form.reset();
-                } else {
-                  // Erreur
-                  messageDiv.className = 'mb-4 p-4 bg-red-100 border border-red-400 text-red-800 rounded-lg';
-                  messageDiv.textContent = responseData.error || 'Une erreur est survenue.';
-                  messageDiv.classList.remove('hidden');
-                }
-              } catch (error) {
-                // Erreur réseau
-                console.error('Erreur lors de l\'envoi du formulaire:', error);
-                messageDiv.className = 'mb-4 p-4 bg-red-100 border border-red-400 text-red-800 rounded-lg';
-                messageDiv.textContent = 'Une erreur est survenue lors de l\'envoi. Veuillez réessayer.';
-                messageDiv.classList.remove('hidden');
-              } finally {
-                submitButton.disabled = false;
-                submitText.classList.remove('hidden');
-                submitLoading.classList.add('hidden');
-              }
-            });
+        // Convertir le FormData en objet JSON
+        const formData = new FormData(form);
+        const requestData = {};
+        for (const [key, value] of formData.entries()) {
+          if (key === 'modules') {
+            if (!requestData[key]) {
+              requestData[key] = [];
+            }
+            requestData[key].push(value);
           } else {
-            console.warn('Form elements not found or form is disabled', {
-              form: !!form,
-              messageDiv: !!messageDiv,
-              submitButton: !!submitButton,
-              submitText: !!submitText,
-              submitLoading: !!submitLoading,
-              formDisabled: formDisabled,
-              formType: formType
-            });
+            requestData[key] = value;
           }
         }
 
-        // Initialiser immédiatement si le DOM est déjà chargé, sinon attendre
-        if (document.readyState === 'loading') {
-          document.addEventListener('DOMContentLoaded', initForm);
-        } else {
-          initForm();
-        }
-</script>
+        try {
+          const response = await fetch('/api/contact', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(requestData),
+          });
 
+          const responseData = await response.json();
+
+          if (responseData.success) {
+            statusDiv.className = 'mb-4 p-4 bg-green-100 border border-green-400 text-green-800 rounded-lg';
+            statusDiv.textContent = responseData.message || 'Message envoyé avec succès !';
+            form.reset();
+          } else {
+            statusDiv.className = 'mb-4 p-4 bg-red-100 border border-red-400 text-red-800 rounded-lg';
+            statusDiv.textContent = responseData.error || 'Une erreur est survenue.';
+          }
+        } catch (error) {
+          console.error('Erreur lors de l\'envoi du formulaire:', error);
+          statusDiv.className = 'mb-4 p-4 bg-red-100 border border-red-400 text-red-800 rounded-lg';
+          statusDiv.textContent = 'Une erreur est survenue lors de l\'envoi. Veuillez réessayer.';
+        } finally {
+          submitButton.disabled = false;
+          submitText.classList.remove('hidden');
+          submitLoading.classList.add('hidden');
+        }
+      });
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initForm);
+  } else {
+    initForm();
+  }
+</script>
