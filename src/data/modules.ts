@@ -42,9 +42,9 @@ export interface Module {
 
 export function formatCapacity(capacity: { min: number; max: number }): string {
   if (capacity.min === capacity.max) {
-    return `${capacity.max} participants`;
+    return `${capacity.max} participant·es`;
   }
-  return `${capacity.min} à ${capacity.max} participants`;
+  return `${capacity.min} à ${capacity.max} participant·es`;
 }
 
 export const modules: Module[] = [
@@ -59,7 +59,7 @@ export const modules: Module[] = [
     niveau: 1,
     shortDescription: 'Pose les tout premiers repères pour aborder la musique sans aucune connaissance préalable.',
     fullDescription: 'Le point de départ absolu pour découvrir la musique. On démystifie le vocabulaire, on apprend à écouter activement, on pose les repères sonores de base (grave/aigu, pulsation, notes) avant d\'aborder la moindre notion technique. Aucune connaissance préalable n\'est nécessaire, pas même savoir ce qu\'est une gamme.',
-    targetAudience: 'Débutants absolus qui n\'ont jamais touché à la théorie musicale, ou qui veulent poser des bases solides avant d\'aller plus loin. Aucun prérequis nécessaire.',
+    targetAudience: 'Débutant·es absolu·es qui n\'ont jamais touché à la théorie musicale, ou qui veulent poser des bases solides avant d\'aller plus loin. Aucun prérequis nécessaire.',
     whatYouDo: [
       'Découvrir le vocabulaire de base de la musique sans jargon',
       'Apprendre à repérer une pulsation et un rythme simple',
@@ -642,7 +642,7 @@ export const modules: Module[] = [
     hidden: true,
     shortDescription: 'Crée ta musique avec les outils modernes, de manière accessible et créative.',
     fullDescription: 'Un module pour découvrir la création musicale avec un ordinateur. On explore les DAW (Logic, Ableton, Reaper...), les plugins, la composition, l\'arrangement, le mixage de base. L\'objectif : te donner les clés pour créer ta musique, même si tu débutes.',
-    targetAudience: 'Débutants ou intermédiaires en MAO. Pas besoin d\'être un pro, juste avoir envie de créer.',
+    targetAudience: 'Débutant·es ou intermédiaires en MAO. Pas besoin d\'être un pro, juste avoir envie de créer.',
     whatYouDo: [
       'Découvrir les DAW et leur fonctionnement',
       'Composer tes premières pistes',
@@ -679,7 +679,7 @@ export const modules: Module[] = [
     hidden: true,
     shortDescription: 'Apprends le piano dans une ambiance chill, avec une pédagogie moderne.',
     fullDescription: 'Un module pour découvrir ou progresser au piano. On travaille la technique de base, la lecture (sans pression), l\'accompagnement, l\'improvisation. Toujours en lien avec la théorie, mais de manière pratique et sensorielle.',
-    targetAudience: 'Débutants ou personnes qui ont quelques bases et veulent progresser. Pas besoin d\'apporter de matériel, piano et synthé disponibles sur place.',
+    targetAudience: 'Débutant·es ou personnes qui ont quelques bases et veulent progresser. Pas besoin d\'apporter de matériel, piano et synthé disponibles sur place.',
     whatYouDo: [
       'Développer ta technique de base',
       'Explorer l\'accompagnement et les accords',
@@ -688,7 +688,7 @@ export const modules: Module[] = [
       'Pratiquer en rotation sur les instruments disponibles',
     ],
     highlights: [
-      'Pédagogie adaptée à tous',
+      'Pédagogie adaptée à tou·tes',
       'Pas de pression sur la performance',
       'Lien constant avec la théorie',
       'Groupe de 4 à 9 personnes maximum',

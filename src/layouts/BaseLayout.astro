@@ -9,7 +9,7 @@ interface Props {
   image?: string;
 }
 
-const { title, description = 'Apprendre la musique autrement à Toulouse. Cours de musique chill, bienveillants et décomplexés pour débutants et intermédiaires.', image } = Astro.props;
+const { title, description = 'Apprendre la musique autrement à Toulouse. Cours de musique chill, bienveillants et décomplexés pour débutant·es et intermédiaires.', image } = Astro.props;
 
 const siteUrl = Astro.site ?? 'https://cdmc-toulouse.fr';
 const currentPath = Astro.url.pathname + (Astro.url.search ?? '');

@@ -6,7 +6,7 @@ export const pricingInfo = {
   cycleYear: activeCycle.year,
   commitment: 'Rejoindre le groupe',
   sessionDuration: '2h30',
-  capacity: '4 à 9 participants par module',
+  capacity: '4 à 9 participant·es par module',
   location: 'Dans un grand salon aménagé, à Toulouse',
 };
 

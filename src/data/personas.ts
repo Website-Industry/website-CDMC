@@ -19,7 +19,7 @@ export const personas: Persona[] = [
   {
     id: 'intuitif',
     slug: 'intuitif',
-    name: "Les Intuitifs",
+    name: "Les Intuitif·ves",
     emoji: '👂',
     slogan: "Je fais ce que je peux au feeling, mais je sais que je pourrais être plus juste, plus carré.",
     facts: [
@@ -43,7 +43,7 @@ export const personas: Persona[] = [
   {
     id: 'diplome-frustre',
     slug: 'diplome-frustre',
-    name: "Les Diplômés Frustrés",
+    name: "Les Diplômé·es Frustré·es",
     emoji: '🎼',
     slogan: "Sept ans de conservatoire et je ne saurais pas improviser trois accords.",
     facts: [
@@ -68,7 +68,7 @@ export const personas: Persona[] = [
   {
     id: 'curieux-debutant',
     slug: 'curieux-debutant',
-    name: "Les Curieux Débutants",
+    name: "Les Curieux·ses Débutant·es",
     emoji: '🌱',
     slogan: "Ce serait bien de comprendre un peu la musique avant de mourir.",
     facts: [
@@ -93,7 +93,7 @@ export const personas: Persona[] = [
   {
     id: 'producteur-autodidacte',
     slug: 'producteur-autodidacte',
-    name: "Les Producteurs Autodidactes",
+    name: "Les Producteur·rices Autodidactes",
     emoji: '🎛️',
     slogan: "Je fais de la musique depuis 15 ans sur Ableton, mais je ne saurais pas dire ce qu'est un accord de septième.",
     facts: [
