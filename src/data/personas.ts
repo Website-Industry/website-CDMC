@@ -3,14 +3,14 @@ export interface Persona {
   slug: string;
   name: string;
   emoji: string;
-  slogan: string; // accroche punchy, constat de la situation actuelle — cards + hero
+  slogan: string; // accroche punchy, constat de la situation actuelle (cards + hero)
   facts: string[];
   contradiction: string;
   struggles: string[];
   desire: string; // texte complet, utilisé pour la meta description de la page
   desireHeadline: string; // accroche courte, affichée en grand dans l'encart Aspiration
   desireDetail: string; // complément, affiché en dessous de l'accroche
-  trigger: string; // citation tournée vers l'envie/le changement — distincte du slogan, sert de bascule vers "desire"
+  trigger: string; // citation tournée vers l'envie/le changement (distincte du slogan, sert de bascule vers "desire")
   likelyModuleSlugs: string[];
   likelyModuleNote: string;
 }
@@ -35,7 +35,7 @@ export const personas: Persona[] = [
     ],
     desire: "Comprendre ce que tu fais pour mieux le faire. Pas juste mettre des mots sur une pratique déjà solide, mais vraiment monter en niveau : gagner en justesse, en rythme, en contrôle, grâce à la compréhension plutôt qu'au seul feeling.",
     desireHeadline: "Comprendre ce que tu fais, pour mieux le faire.",
-    desireDetail: "Pas juste mettre des mots sur une pratique déjà solide : vraiment monter en niveau, en justesse, en rythme, en contrôle — grâce à la compréhension plutôt qu'au seul feeling.",
+    desireDetail: "Pas juste mettre des mots sur une pratique déjà solide : vraiment monter en niveau, en justesse, en rythme, en contrôle, grâce à la compréhension plutôt qu'au seul feeling.",
     trigger: "J'aimerais comprendre ce que je fais pour progresser, pas juste refaire pareil.",
     likelyModuleSlugs: ['theorie-debutant-1', 'theorie-debutant-2', 'theorie-intermediaire-1'],
     likelyModuleNote: "Le Déclic, Les Repères ou La Structure, selon les repères que tu as déjà.",
@@ -61,9 +61,9 @@ export const personas: Persona[] = [
     desire: "Combler ce vide sans repartir de zéro, sans te sentir gêné ni traité comme un grand débutant.",
     desireHeadline: "Combler ce vide, sans repartir de zéro.",
     desireDetail: "Sans te sentir gêné, ni traité comme un grand débutant.",
-    trigger: "Ce que je veux, c'est enfin comprendre ce que je joue depuis toutes ces années — sans repartir de zéro.",
+    trigger: "Ce que je veux, c'est enfin comprendre ce que je joue depuis toutes ces années, sans repartir de zéro.",
     likelyModuleSlugs: ['theorie-intermediaire-1', 'theorie-intermediaire-2'],
-    likelyModuleNote: "La Structure ou L'Exploration — le quiz permet d'éviter de te caser en débutant à cause d'un vocabulaire qui manque, pas d'un niveau qui manque.",
+    likelyModuleNote: "La Structure ou L'Exploration : le quiz permet d'éviter de te caser en débutant à cause d'un vocabulaire qui manque, pas d'un niveau qui manque.",
   },
   {
     id: 'curieux-debutant',
@@ -88,7 +88,7 @@ export const personas: Persona[] = [
     desireDetail: "Dans un cadre où l'erreur est normale, sans enjeu de performance.",
     trigger: "Je n'y connais rien, mais j'ai toujours eu envie d'essayer.",
     likelyModuleSlugs: ['theorie-debutant-1'],
-    likelyModuleNote: "Le Déclic, le point de départ pensé pour ça — aucun prérequis, aucune pression.",
+    likelyModuleNote: "Le Déclic, le point de départ pensé pour ça : aucun prérequis, aucune pression.",
   },
   {
     id: 'producteur-autodidacte',
@@ -110,7 +110,7 @@ export const personas: Persona[] = [
     ],
     desire: "Comprendre l'harmonie et la théorie pour débloquer ta créativité en production : composer plus vite, plus consciemment, oser des choix moins évidents plutôt que de rester sur les mêmes formules qui marchent par hasard.",
     desireHeadline: "Débloquer ta créativité en production.",
-    desireDetail: "Comprendre l'harmonie pour composer plus vite, plus consciemment, et oser des choix moins évidents — plutôt que rester sur les mêmes formules qui marchent par hasard.",
+    desireDetail: "Comprendre l'harmonie pour composer plus vite, plus consciemment, et oser des choix moins évidents, plutôt que rester sur les mêmes formules qui marchent par hasard.",
     trigger: "Ce que je veux, c'est comprendre pourquoi ça marche, pour sortir enfin des mêmes patterns.",
     likelyModuleSlugs: ['theorie-debutant-2', 'theorie-intermediaire-1', 'theorie-intermediaire-2'],
     likelyModuleNote: "Variable selon ton expérience réelle : ça va des Repères (pour consolider les bases) jusqu'à L'Exploration (si ton oreille de producteur a déjà développé une bonne intuition harmonique).",

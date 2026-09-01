@@ -16,7 +16,7 @@ export interface Module {
   id: string;
   slug: string;
   title: string;
-  technicalName?: string; // niveau sans "Théorie" (ex: "Débutant 1") — affiché en badge à côté du nom de branding
+  technicalName?: string; // niveau sans "Théorie" (ex: "Débutant 1"), affiché en badge à côté du nom de branding
   emoji?: string;
   slogan?: string;
   shortDescription: string;
@@ -533,7 +533,7 @@ export const modules: Module[] = [
       'Compréhension complète de chaque concept',
       'Groupe de 4 à 6 personnes maximum',
     ],
-    // Le contenu réel varie selon les envies du groupe (voir fullDescription) — exemples de sujets types ci-dessous
+    // Le contenu réel varie selon les envies du groupe (voir fullDescription) : exemples de sujets types ci-dessous
     sessionContent: [
       {
         number: 1,
