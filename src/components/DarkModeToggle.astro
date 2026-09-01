@@ -3,15 +3,13 @@
 
 <button
   type="button"
-  id="dark-mode-toggle"
+  class="dark-mode-toggle relative inline-flex items-center gap-2 px-3 py-2 rounded-lg text-warm-700 dark:text-warm-200 bg-warm-100 dark:bg-warm-800 hover:bg-warm-200 dark:hover:bg-warm-700 focus:outline-none focus:ring-2 focus:ring-terracotta-500 focus:ring-offset-2 transition-all duration-200"
   aria-label="Basculer entre le mode clair et sombre"
-  class="relative inline-flex items-center gap-2 px-3 py-2 rounded-lg text-warm-700 dark:text-warm-200 bg-warm-100 dark:bg-warm-800 hover:bg-warm-200 dark:hover:bg-warm-700 focus:outline-none focus:ring-2 focus:ring-terracotta-500 focus:ring-offset-2 transition-all duration-200"
   title="Basculer le thème"
   aria-pressed="false"
 >
   <!-- Icône soleil (visible en dark mode = on veut passer en light) -->
   <svg
-    id="sun-icon"
     class="w-5 h-5 hidden dark:block transition-opacity"
     fill="none"
     stroke="currentColor"
@@ -27,7 +25,6 @@
   </svg>
   <!-- Icône lune (visible en light mode = on veut passer en dark) -->
   <svg
-    id="moon-icon"
     class="w-5 h-5 block dark:hidden transition-opacity"
     fill="none"
     stroke="currentColor"
@@ -41,29 +38,31 @@
       d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"
     />
   </svg>
-  <!-- Indicateur de texte pour clarifier l'état actuel -->
-  <span class="text-sm font-medium">
+  <!-- Indicateur de texte pour clarifier l'état actuel (masqué sur mobile pour garder le bouton compact) -->
+  <span class="hidden md:inline text-sm font-medium">
     <span class="dark:hidden">Mode sombre</span>
     <span class="hidden dark:inline">Mode clair</span>
   </span>
 </button>
 
 <script is:inline>
-  // Gestion du toggle avec event listener
+  // Ce composant peut être rendu plusieurs fois sur une même page (nav desktop + nav mobile),
+  // donc ce script (dupliqué à chaque instance) ne doit s'initialiser qu'une seule fois.
   (function() {
+    if (window.__darkModeToggleInit) return;
+    window.__darkModeToggleInit = true;
+
     function updateAriaPressed() {
-      const toggle = document.getElementById('dark-mode-toggle');
-      if (toggle) {
-        const isDark = document.documentElement.classList.contains('dark');
+      const isDark = document.documentElement.classList.contains('dark');
+      document.querySelectorAll('.dark-mode-toggle').forEach((toggle) => {
         toggle.setAttribute('aria-pressed', isDark ? 'true' : 'false');
-      }
+      });
     }
-    
+
     function handleToggle() {
       // Utiliser la fonction globale toggleTheme
       if (typeof window.toggleTheme === 'function') {
         window.toggleTheme();
-        updateAriaPressed();
       } else {
         // Fallback si la fonction n'est pas encore disponible
         const currentTheme = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
@@ -74,26 +73,25 @@
           document.documentElement.classList.remove('dark');
         }
         localStorage.setItem('cdmc-theme', newTheme);
-        updateAriaPressed();
       }
+      updateAriaPressed();
     }
-    
-    // Attacher l'event listener au chargement
+
+    // Attacher l'event listener à toutes les instances du bouton
     function initToggle() {
-      const toggle = document.getElementById('dark-mode-toggle');
-      if (toggle) {
+      document.querySelectorAll('.dark-mode-toggle').forEach((toggle) => {
         toggle.addEventListener('click', handleToggle);
-        updateAriaPressed();
-      }
+      });
+      updateAriaPressed();
     }
-    
+
     // Initialiser au chargement
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', initToggle);
     } else {
       initToggle();
     }
-    
+
     // Observer les changements de classe sur html pour mettre à jour aria-pressed
     const observer = new MutationObserver(updateAriaPressed);
     observer.observe(document.documentElement, {

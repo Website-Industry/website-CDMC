@@ -34,7 +34,7 @@ const navItems = [
 
 <header class="bg-warm-50 dark:bg-warm-900 border-b border-warm-200 dark:border-warm-700">
   <nav class="container mx-auto px-4 py-4" aria-label="Navigation principale">
-    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+    <div class="flex items-center justify-between gap-4">
       <a
         href="/"
         class="inline-block focus:outline-none focus:ring-2 focus:ring-terracotta-500 focus:ring-offset-2 rounded transition-opacity hover:opacity-80"
@@ -42,7 +42,9 @@ const navItems = [
       >
         <img src="/logo.svg" alt="CDMC" class="h-10 w-auto" width="200" height="60" />
       </a>
-      <div class="flex items-center gap-4 md:gap-6">
+
+      <!-- Nav desktop -->
+      <div class="hidden md:flex items-center gap-4 md:gap-6">
         <ul class="flex flex-wrap gap-4 md:gap-6" role="list">
           {navItems.map((item) => {
             const isActive = currentPath === item.href ||
@@ -94,6 +96,166 @@ const navItems = [
         </ul>
         <DarkModeToggle />
       </div>
+
+      <!-- Actions mobile : dark mode + burger -->
+      <div class="flex items-center gap-2 md:hidden">
+        <DarkModeToggle />
+        <button
+          type="button"
+          id="mobile-menu-button"
+          class="p-2 rounded-lg text-warm-700 dark:text-warm-200 hover:bg-warm-100 dark:hover:bg-warm-800 focus:outline-none focus:ring-2 focus:ring-terracotta-500 focus:ring-offset-2"
+          aria-label="Ouvrir le menu"
+          aria-expanded="false"
+          aria-controls="mobile-menu-panel"
+        >
+          <svg id="mobile-menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="mobile-menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
     </div>
   </nav>
+
+  <!-- Fond assombri mobile -->
+  <div
+    id="mobile-menu-overlay"
+    class="fixed inset-0 bg-black/40 z-40 opacity-0 pointer-events-none transition-opacity duration-200 md:hidden"
+    aria-hidden="true"
+  ></div>
+
+  <!-- Panneau latéral mobile -->
+  <div
+    id="mobile-menu-panel"
+    class="fixed top-0 right-0 h-full w-[85%] max-w-sm bg-warm-50 dark:bg-warm-900 z-50 translate-x-full transition-transform duration-200 ease-out shadow-xl md:hidden overflow-y-auto"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Menu de navigation"
+  >
+    <div class="flex items-center justify-between px-4 py-4 border-b border-warm-200 dark:border-warm-700">
+      <span class="font-semibold text-warm-800 dark:text-warm-100">Menu</span>
+      <button
+        type="button"
+        id="mobile-menu-close"
+        class="p-2 rounded-lg text-warm-700 dark:text-warm-200 hover:bg-warm-100 dark:hover:bg-warm-800 focus:outline-none focus:ring-2 focus:ring-terracotta-500 focus:ring-offset-2"
+        aria-label="Fermer le menu"
+      >
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+    <ul class="px-2 py-2" role="list">
+      {navItems.map((item) => {
+        const isActive = currentPath === item.href ||
+          (item.href !== '/' && currentPath.startsWith(item.href));
+        return (
+          <li class="border-b border-warm-200 dark:border-warm-700 last:border-0">
+            <div class="flex items-center">
+              <a
+                href={item.href}
+                class={`flex-1 px-3 py-3 rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-terracotta-500 focus:ring-offset-2 ${
+                  isActive
+                    ? 'text-terracotta-700 dark:text-terracotta-400 font-semibold'
+                    : 'text-warm-700 dark:text-warm-200'
+                }`}
+                aria-current={isActive ? 'page' : undefined}
+              >
+                {item.label}
+              </a>
+              {item.children && (
+                <button
+                  type="button"
+                  class="mobile-submenu-toggle p-3 text-warm-500 dark:text-warm-400 focus:outline-none focus:ring-2 focus:ring-terracotta-500 focus:ring-offset-2 rounded-lg"
+                  aria-label={`Afficher les profils sous ${item.label}`}
+                  aria-expanded="false"
+                >
+                  <svg class="w-5 h-5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                  </svg>
+                </button>
+              )}
+            </div>
+            {item.children && (
+              <ul class="mobile-submenu-panel hidden pb-2 pl-3" role="list">
+                {item.children.map((child) => (
+                  <li>
+                    <a
+                      href={child.href}
+                      class="flex items-center gap-2 px-3 py-2.5 rounded-lg text-warm-600 dark:text-warm-300 hover:bg-warm-100 dark:hover:bg-warm-800 transition-colors"
+                    >
+                      <span aria-hidden="true">{child.emoji}</span>
+                      <span>{child.label}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </li>
+        );
+      })}
+    </ul>
+  </div>
 </header>
+
+<script is:inline>
+  (function () {
+    function initMobileMenu() {
+      const button = document.getElementById('mobile-menu-button');
+      const closeButton = document.getElementById('mobile-menu-close');
+      const overlay = document.getElementById('mobile-menu-overlay');
+      const panel = document.getElementById('mobile-menu-panel');
+      const iconOpen = document.getElementById('mobile-menu-icon-open');
+      const iconClose = document.getElementById('mobile-menu-icon-close');
+      if (!button || !overlay || !panel) return;
+
+      function openMenu() {
+        panel.classList.remove('translate-x-full');
+        overlay.classList.remove('opacity-0', 'pointer-events-none');
+        button.setAttribute('aria-expanded', 'true');
+        iconOpen?.classList.add('hidden');
+        iconClose?.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeMenu() {
+        panel.classList.add('translate-x-full');
+        overlay.classList.add('opacity-0', 'pointer-events-none');
+        button.setAttribute('aria-expanded', 'false');
+        iconOpen?.classList.remove('hidden');
+        iconClose?.classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+
+      button.addEventListener('click', () => {
+        const isOpen = button.getAttribute('aria-expanded') === 'true';
+        if (isOpen) closeMenu(); else openMenu();
+      });
+      closeButton?.addEventListener('click', closeMenu);
+      overlay.addEventListener('click', closeMenu);
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeMenu();
+      });
+
+      // Accordéon des sous-menus (au clic, indépendants les uns des autres)
+      document.querySelectorAll('.mobile-submenu-toggle').forEach((toggle) => {
+        toggle.addEventListener('click', () => {
+          const submenu = toggle.closest('li')?.querySelector('.mobile-submenu-panel');
+          if (!submenu) return;
+          const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+          toggle.setAttribute('aria-expanded', String(!isOpen));
+          submenu.classList.toggle('hidden', isOpen);
+          toggle.querySelector('svg')?.classList.toggle('rotate-180', !isOpen);
+        });
+      });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initMobileMenu);
+    } else {
+      initMobileMenu();
+    }
+  })();
+</script>

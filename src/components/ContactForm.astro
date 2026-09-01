@@ -58,6 +58,7 @@ const FORM_DISABLED = false;
       type="text"
       id={`${type}-name`}
       name="name"
+      autocomplete="name"
       required
       aria-required="true"
       disabled={FORM_DISABLED}
@@ -74,6 +75,7 @@ const FORM_DISABLED = false;
       type="email"
       id={`${type}-email`}
       name="email"
+      autocomplete="email"
       required
       aria-required="true"
       disabled={FORM_DISABLED}
@@ -90,7 +92,7 @@ const FORM_DISABLED = false;
             <span class="sr-only"> (requis)</span>
           </legend>
           <div class="space-y-2">
-            <label class="flex items-center">
+            <label class="flex items-center py-1.5">
               <input
                 type="checkbox"
                 name="modules"
@@ -101,7 +103,7 @@ const FORM_DISABLED = false;
               />
               <span class="text-warm-700 dark:text-warm-200">Le Déclic (Débutant 1)</span>
             </label>
-            <label class="flex items-center">
+            <label class="flex items-center py-1.5">
               <input
                 type="checkbox"
                 name="modules"
@@ -112,7 +114,7 @@ const FORM_DISABLED = false;
               />
               <span class="text-warm-700 dark:text-warm-200">Les Repères (Débutant 2)</span>
             </label>
-            <label class="flex items-center">
+            <label class="flex items-center py-1.5">
               <input
                 type="checkbox"
                 name="modules"
@@ -123,7 +125,7 @@ const FORM_DISABLED = false;
               />
               <span class="text-warm-700 dark:text-warm-200">La Structure (Intermédiaire 1)</span>
             </label>
-            <label class="flex items-center">
+            <label class="flex items-center py-1.5">
               <input
                 type="checkbox"
                 name="modules"
