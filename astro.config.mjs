@@ -1,12 +1,10 @@
 import { defineConfig } from 'astro/config';
 import tailwind from '@astrojs/tailwind';
-import vercel from '@astrojs/vercel/serverless';
 
 // https://astro.build/config
 export default defineConfig({
   integrations: [tailwind()],
-  output: 'hybrid', // Permet les routes API
-  adapter: vercel(),
+  output: 'static', // Site 100 % statique (formulaire Notion retiré, contact via WhatsApp)
   site: 'https://cdmc-toulouse.fr',
 });
 
